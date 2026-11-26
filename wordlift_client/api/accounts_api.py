@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictBool, StrictInt, StrictStr
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
 from wordlift_client.models.account import Account
 from wordlift_client.models.page_active_account import PageActiveAccount
@@ -311,13 +311,16 @@ class AccountsApi:
     async def list_accounts(
         self,
         cursor: Annotated[Optional[StrictStr], Field(description="The cursor")] = None,
-        limit: Optional[StrictInt] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The page size, at least 1.")] = None,
         can_content_generation: Annotated[Optional[StrictBool], Field(description="Filter accounts that can or cannot do Content Generation")] = None,
         include_entity_count: Annotated[Optional[StrictBool], Field(description="Add entity count data")] = None,
         include_all_accounts: Annotated[Optional[StrictBool], Field(description="Include all the accounts the user has access to")] = None,
         include_subscription: Annotated[Optional[StrictBool], Field(description="Include the subscription data")] = None,
         url: Annotated[Optional[StrictStr], Field(description="The URL")] = None,
         ng_dataset_id: Annotated[Optional[StrictStr], Field(description="The dataset id")] = None,
+        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.")] = None,
+        q: Annotated[Optional[Annotated[str, Field(min_length=0, strict=True, max_length=255)]], Field(description="Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.")] = None,
+        user_id: Annotated[Optional[StrictInt], Field(description="Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -333,11 +336,11 @@ class AccountsApi:
     ) -> PageActiveAccount:
         """List
 
-        List the accounts
+        List the accounts the caller may see, in ascending `id` order. All the filters are combined with AND and are kept in the `next` / `prev` cursors. A request that sends a cursor and filters uses its own filters from the cursor's position, so start a new search without a cursor; a request that sends only a cursor uses the cursor's filters. `include_all_accounts`, `include_entity_count` and `include_subscription` aren't kept: send them with every request.
 
         :param cursor: The cursor
         :type cursor: str
-        :param limit:
+        :param limit: The page size, at least 1.
         :type limit: int
         :param can_content_generation: Filter accounts that can or cannot do Content Generation
         :type can_content_generation: bool
@@ -351,6 +354,12 @@ class AccountsApi:
         :type url: str
         :param ng_dataset_id: The dataset id
         :type ng_dataset_id: str
+        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.
+        :type package_type: List[str]
+        :param q: Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.
+        :type q: str
+        :param user_id: Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.
+        :type user_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -382,6 +391,9 @@ class AccountsApi:
             include_subscription=include_subscription,
             url=url,
             ng_dataset_id=ng_dataset_id,
+            package_type=package_type,
+            q=q,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -390,6 +402,7 @@ class AccountsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PageActiveAccount",
+            '400': None,
             '401': None,
         }
         response_data = await self.api_client.call_api(
@@ -407,13 +420,16 @@ class AccountsApi:
     async def list_accounts_with_http_info(
         self,
         cursor: Annotated[Optional[StrictStr], Field(description="The cursor")] = None,
-        limit: Optional[StrictInt] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The page size, at least 1.")] = None,
         can_content_generation: Annotated[Optional[StrictBool], Field(description="Filter accounts that can or cannot do Content Generation")] = None,
         include_entity_count: Annotated[Optional[StrictBool], Field(description="Add entity count data")] = None,
         include_all_accounts: Annotated[Optional[StrictBool], Field(description="Include all the accounts the user has access to")] = None,
         include_subscription: Annotated[Optional[StrictBool], Field(description="Include the subscription data")] = None,
         url: Annotated[Optional[StrictStr], Field(description="The URL")] = None,
         ng_dataset_id: Annotated[Optional[StrictStr], Field(description="The dataset id")] = None,
+        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.")] = None,
+        q: Annotated[Optional[Annotated[str, Field(min_length=0, strict=True, max_length=255)]], Field(description="Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.")] = None,
+        user_id: Annotated[Optional[StrictInt], Field(description="Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -429,11 +445,11 @@ class AccountsApi:
     ) -> ApiResponse[PageActiveAccount]:
         """List
 
-        List the accounts
+        List the accounts the caller may see, in ascending `id` order. All the filters are combined with AND and are kept in the `next` / `prev` cursors. A request that sends a cursor and filters uses its own filters from the cursor's position, so start a new search without a cursor; a request that sends only a cursor uses the cursor's filters. `include_all_accounts`, `include_entity_count` and `include_subscription` aren't kept: send them with every request.
 
         :param cursor: The cursor
         :type cursor: str
-        :param limit:
+        :param limit: The page size, at least 1.
         :type limit: int
         :param can_content_generation: Filter accounts that can or cannot do Content Generation
         :type can_content_generation: bool
@@ -447,6 +463,12 @@ class AccountsApi:
         :type url: str
         :param ng_dataset_id: The dataset id
         :type ng_dataset_id: str
+        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.
+        :type package_type: List[str]
+        :param q: Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.
+        :type q: str
+        :param user_id: Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.
+        :type user_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -478,6 +500,9 @@ class AccountsApi:
             include_subscription=include_subscription,
             url=url,
             ng_dataset_id=ng_dataset_id,
+            package_type=package_type,
+            q=q,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -486,6 +511,7 @@ class AccountsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PageActiveAccount",
+            '400': None,
             '401': None,
         }
         response_data = await self.api_client.call_api(
@@ -503,13 +529,16 @@ class AccountsApi:
     async def list_accounts_without_preload_content(
         self,
         cursor: Annotated[Optional[StrictStr], Field(description="The cursor")] = None,
-        limit: Optional[StrictInt] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The page size, at least 1.")] = None,
         can_content_generation: Annotated[Optional[StrictBool], Field(description="Filter accounts that can or cannot do Content Generation")] = None,
         include_entity_count: Annotated[Optional[StrictBool], Field(description="Add entity count data")] = None,
         include_all_accounts: Annotated[Optional[StrictBool], Field(description="Include all the accounts the user has access to")] = None,
         include_subscription: Annotated[Optional[StrictBool], Field(description="Include the subscription data")] = None,
         url: Annotated[Optional[StrictStr], Field(description="The URL")] = None,
         ng_dataset_id: Annotated[Optional[StrictStr], Field(description="The dataset id")] = None,
+        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.")] = None,
+        q: Annotated[Optional[Annotated[str, Field(min_length=0, strict=True, max_length=255)]], Field(description="Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.")] = None,
+        user_id: Annotated[Optional[StrictInt], Field(description="Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -525,11 +554,11 @@ class AccountsApi:
     ) -> RESTResponseType:
         """List
 
-        List the accounts
+        List the accounts the caller may see, in ascending `id` order. All the filters are combined with AND and are kept in the `next` / `prev` cursors. A request that sends a cursor and filters uses its own filters from the cursor's position, so start a new search without a cursor; a request that sends only a cursor uses the cursor's filters. `include_all_accounts`, `include_entity_count` and `include_subscription` aren't kept: send them with every request.
 
         :param cursor: The cursor
         :type cursor: str
-        :param limit:
+        :param limit: The page size, at least 1.
         :type limit: int
         :param can_content_generation: Filter accounts that can or cannot do Content Generation
         :type can_content_generation: bool
@@ -543,6 +572,12 @@ class AccountsApi:
         :type url: str
         :param ng_dataset_id: The dataset id
         :type ng_dataset_id: str
+        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.
+        :type package_type: List[str]
+        :param q: Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.
+        :type q: str
+        :param user_id: Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.
+        :type user_id: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -574,6 +609,9 @@ class AccountsApi:
             include_subscription=include_subscription,
             url=url,
             ng_dataset_id=ng_dataset_id,
+            package_type=package_type,
+            q=q,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -582,6 +620,7 @@ class AccountsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PageActiveAccount",
+            '400': None,
             '401': None,
         }
         response_data = await self.api_client.call_api(
@@ -601,6 +640,9 @@ class AccountsApi:
         include_subscription,
         url,
         ng_dataset_id,
+        package_type,
+        q,
+        user_id,
         _request_auth,
         _content_type,
         _headers,
@@ -610,6 +652,7 @@ class AccountsApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'package_type': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -653,6 +696,18 @@ class AccountsApi:
             
             _query_params.append(('ng_dataset_id', ng_dataset_id))
             
+        if package_type is not None:
+            
+            _query_params.append(('package_type', package_type))
+            
+        if q is not None:
+            
+            _query_params.append(('q', q))
+            
+        if user_id is not None:
+            
+            _query_params.append(('user_id', user_id))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -661,7 +716,8 @@ class AccountsApi:
         # set the HTTP header `Accept`
         _header_params['Accept'] = self.api_client.select_header_accept(
             [
-                'application/vnd.wordlift.accounts+json;version=1'
+                'application/vnd.wordlift.accounts+json;version=1', 
+                'application/problem+json'
             ]
         )
 
