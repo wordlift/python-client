@@ -2936,7 +2936,34 @@ components:
           readOnly: true
         key:
           type: string
-          description: The Key
+          description: "The key the caller authenticated with. Use `accountId`, not\
+            \ this, as an identifier."
+          readOnly: true
+        key_expires_at:
+          type: string
+          format: date-time
+          description: When the key expires; `null` when it does not
+          readOnly: true
+        key_id:
+          type: string
+          description: The id of the key the caller authenticated with; `key_legacy_<accountId>`
+            for the legacy key
+          readOnly: true
+        key_kind:
+          type: string
+          description: "The kind of the key: `live`, `ephemeral` or `legacy`"
+          enum:
+          - live
+          - ephemeral
+          - legacy
+          readOnly: true
+        key_scopes:
+          type: array
+          description: "The scopes of the key, e.g. `full`"
+          items:
+            type: string
+            description: "The scopes of the key, e.g. `full`"
+            readOnly: true
           readOnly: true
         language:
           type: string
