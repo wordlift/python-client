@@ -34,6 +34,10 @@ tags:
   name: Platform Consumptions
 - description: Manage OAuth2 Authorized Clients
   name: OAuth2 Authorized Clients
+- description: Lets the jobs of an account's graph-sync GitHub repository exchange
+    their OIDC token for short-lived keys of the account. Bearer token of the account's
+    owner or of an administrator; keys get 403.
+  name: Workload identity
 - description: Account-scoped graph KPI snapshots calculated by graph-sync.
   name: Account Graph KPIs
 - description: Import Web Pages to the Graph
@@ -1053,6 +1057,122 @@ paths:
           description: OK
       tags:
       - graph-sync-controller
+  /accounts/{account_id}/graph-sync/workload-identity:
+    delete:
+      description: "Revokes the keys the binding issued. Idempotent: answers 204 when\
+        \ it is off too."
+      operationId: delete_1
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "204":
+          description: The binding is off.
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid bearer token.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+      security:
+      - OAuth2: []
+      summary: Turn the binding off
+      tags:
+      - Workload identity
+    get:
+      operationId: get_1
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/WorkloadIdentityBinding'
+          description: "The binding, which is on."
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid bearer token.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: "The binding is off, or the account has no graph-sync repository."
+      security:
+      - OAuth2: []
+      summary: Get the binding
+      tags:
+      - Workload identity
+    put:
+      description: "Binds the account's graph-sync repository. Replacing the settings\
+        \ keeps the binding's id, so keys it issued stay valid until they expire;\
+        \ turn it off to revoke them. Records an audit event."
+      operationId: put
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkloadIdentityBindingRequest'
+        required: true
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/WorkloadIdentityBinding'
+          description: "The binding, now on."
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid bearer token.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: The account has no graph-sync repository.
+        "409":
+          content:
+            application/problem+json: {}
+          description: "GitHub now knows the repository's name by another id, or the\
+            \ binding or repository changed meanwhile."
+        "422":
+          content:
+            application/problem+json: {}
+          description: "Invalid body, or GitHub no longer knows the repository."
+        "502":
+          content:
+            application/problem+json: {}
+          description: GitHub could not be asked about the repository.
+      security:
+      - OAuth2: []
+      summary: "Turn the binding on, or replace its settings"
+      tags:
+      - Workload identity
   /accounts/{account_id}/oauth2/connectors/{connector_id}/authorization:
     delete:
       operationId: deleteAuthorization
@@ -1510,7 +1630,7 @@ paths:
     get:
       description: |
         The service will return a Web Data URI only for existing datasets. The Web Data URI is not guaranteed to exist (i.e. it may return 404).
-      operationId: get_1
+      operationId: get_2
       parameters:
       - description: The Web Page URL.
         in: query
@@ -5350,6 +5470,104 @@ components:
       - applies_to
       - reference_id
       - reference_type
+    WorkloadIdentityBinding:
+      type: object
+      description: Lets GitHub Actions jobs of the account's graph-sync repository
+        obtain short-lived keys of the account.
+      properties:
+        accountId:
+          type: integer
+          format: int64
+          writeOnly: true
+        allowed_events:
+          type: array
+          example:
+          - schedule
+          - workflow_dispatch
+          - push
+          items:
+            type: string
+            example: "[\"schedule\",\"workflow_dispatch\",\"push\"]"
+        allowed_refs:
+          type: array
+          example:
+          - refs/heads/main
+          items:
+            type: string
+            example: "[\"refs/heads/main\"]"
+        created_at:
+          type: string
+          format: date-time
+        created_by:
+          type: string
+          example: user:123
+        id:
+          type: string
+          description: Changes every time the binding is turned on; keys issued through
+            it carry it.
+          example: wib_01JEZ8Q4ZC9V7M1T3W5Y7A9C1E
+        last_used_at:
+          type: string
+          format: date-time
+          description: "When the binding last issued a key, or `null`."
+        repository_id:
+          type: integer
+          format: int64
+          description: GitHub's immutable repository id.
+          example: 812345678
+        repository_name:
+          type: string
+          example: graph-sync-example-com
+        token_ttl_seconds:
+          type: integer
+          format: int32
+          description: Lifetime in seconds of the keys the exchange issues.
+          example: 21600
+        workflow_path:
+          type: string
+          example: .github/workflows/graph-sync.yml
+    WorkloadIdentityBindingRequest:
+      type: object
+      description: The settings of the account's workload identity binding.
+      properties:
+        allowed_events:
+          type: array
+          default:
+          - schedule
+          - workflow_dispatch
+          - push
+          description: Events whose jobs may exchange tokens; `pull_request` events
+            are never allowed.
+          items:
+            type: string
+            default: "[\"schedule\",\"workflow_dispatch\",\"push\"]"
+            description: Events whose jobs may exchange tokens; `pull_request` events
+              are never allowed.
+          maxItems: 3
+          minItems: 1
+        allowed_refs:
+          type: array
+          default:
+          - refs/heads/main
+          description: Git refs whose jobs may exchange tokens.
+          items:
+            type: string
+            default: "[\"refs/heads/main\"]"
+            description: Git refs whose jobs may exchange tokens.
+          maxItems: 10
+          minItems: 1
+        token_ttl_seconds:
+          type: integer
+          format: int32
+          default: 21600
+          description: Lifetime in seconds of the keys the exchange issues.
+          maximum: 21600
+          minimum: 300
+        workflow_path:
+          type: string
+          default: .github/workflows/graph-sync.yml
+          description: The only workflow whose jobs may exchange tokens.
+          pattern: "^\\.github/workflows/[A-Za-z0-9._-]{1,100}\\.ya?ml$"
   securitySchemes:
     ApiKey:
       description: "`Key {your key}`"
