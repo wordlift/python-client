@@ -384,3 +384,5 @@ from wordlift_client.models.word import Word
 from wordlift_client.models.word_lift_problem import WordLiftProblem
 from wordlift_client.models.word_repetition_data import WordRepetitionData
 from wordlift_client.models.word_request import WordRequest
+from wordlift_client.models.workload_identity_binding import WorkloadIdentityBinding
+from wordlift_client.models.workload_identity_binding_request import WorkloadIdentityBindingRequest

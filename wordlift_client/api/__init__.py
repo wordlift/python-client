@@ -87,6 +87,7 @@ from wordlift_client.api.web_asyncs_responses_api import WebAsyncsResponsesApi
 from wordlift_client.api.web_page_scrape_api import WebPageScrapeApi
 from wordlift_client.api.web_pages_imports_api import WebPagesImportsApi
 from wordlift_client.api.web_pages_api import WebPagesApi
+from wordlift_client.api.workload_identity_api import WorkloadIdentityApi
 from wordlift_client.api.account_connector_field_controller_api import AccountConnectorFieldControllerApi
 from wordlift_client.api.account_o_auth2_connector_controller_api import AccountOAuth2ConnectorControllerApi
 from wordlift_client.api.bootstrap_api import BootstrapApi

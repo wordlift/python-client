@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.227.0"
+__version__ = "1.228.0"
 
 # import apis into sdk package
 from wordlift_client.api.account_api import AccountApi
@@ -104,6 +104,7 @@ from wordlift_client.api.web_asyncs_responses_api import WebAsyncsResponsesApi
 from wordlift_client.api.web_page_scrape_api import WebPageScrapeApi
 from wordlift_client.api.web_pages_imports_api import WebPagesImportsApi
 from wordlift_client.api.web_pages_api import WebPagesApi
+from wordlift_client.api.workload_identity_api import WorkloadIdentityApi
 from wordlift_client.api.account_connector_field_controller_api import AccountConnectorFieldControllerApi
 from wordlift_client.api.account_o_auth2_connector_controller_api import AccountOAuth2ConnectorControllerApi
 from wordlift_client.api.bootstrap_api import BootstrapApi
@@ -497,3 +498,5 @@ from wordlift_client.models.word import Word
 from wordlift_client.models.word_lift_problem import WordLiftProblem
 from wordlift_client.models.word_repetition_data import WordRepetitionData
 from wordlift_client.models.word_request import WordRequest
+from wordlift_client.models.workload_identity_binding import WorkloadIdentityBinding
+from wordlift_client.models.workload_identity_binding_request import WorkloadIdentityBindingRequest
