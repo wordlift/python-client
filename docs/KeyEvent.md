@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **id** | **str** |  | [optional] 
 **ip** | **str** | The request&#39;s &#x60;X-Forwarded-For&#x60; chain as received (only the last entries, added by WordLift&#39;s proxies, are trustworthy), else the peer address; &#x60;null&#x60; on administrators&#39; events unless the caller is one. | [optional] 
 **key_id** | **str** | The key the event is about; &#x60;null&#x60; for binding events. | [optional] 
-**type** | **str** | What happened: &#x60;created&#x60;, &#x60;rotated&#x60;, &#x60;updated&#x60;, &#x60;revoked&#x60;, &#x60;exchanged&#x60;, &#x60;binding_created&#x60;, &#x60;binding_updated&#x60;, &#x60;binding_deleted&#x60;. Clients must accept other values. | [optional] 
+**type** | **str** | What happened: &#x60;created&#x60;, &#x60;rotated&#x60;, &#x60;updated&#x60;, &#x60;revoked&#x60;, &#x60;exchanged&#x60;, &#x60;binding_created&#x60;, &#x60;binding_updated&#x60;, &#x60;binding_deleted&#x60;, &#x60;graph_sync_attached&#x60;. Clients must accept other values. | [optional] 
 **user_agent** | **str** | &#x60;null&#x60; on administrators&#39; events unless the caller is one. | [optional] 
 
 ## Example

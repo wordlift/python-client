@@ -35,7 +35,7 @@ class KeyEvent(BaseModel):
     id: Optional[StrictStr] = None
     ip: Optional[StrictStr] = Field(default=None, description="The request's `X-Forwarded-For` chain as received (only the last entries, added by WordLift's proxies, are trustworthy), else the peer address; `null` on administrators' events unless the caller is one.")
     key_id: Optional[StrictStr] = Field(default=None, description="The key the event is about; `null` for binding events.")
-    type: Optional[StrictStr] = Field(default=None, description="What happened: `created`, `rotated`, `updated`, `revoked`, `exchanged`, `binding_created`, `binding_updated`, `binding_deleted`. Clients must accept other values.")
+    type: Optional[StrictStr] = Field(default=None, description="What happened: `created`, `rotated`, `updated`, `revoked`, `exchanged`, `binding_created`, `binding_updated`, `binding_deleted`, `graph_sync_attached`. Clients must accept other values.")
     user_agent: Optional[StrictStr] = Field(default=None, description="`null` on administrators' events unless the caller is one.")
     __properties: ClassVar[List[str]] = ["actor", "at", "details", "id", "ip", "key_id", "type", "user_agent"]
 

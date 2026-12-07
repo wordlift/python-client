@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**create1**](GraphSyncControllerApi.md#create1) | **POST** /accounts/{account_id}/graph-sync | 
 [**delete**](GraphSyncControllerApi.md#delete) | **DELETE** /accounts/{account_id}/graph-sync | 
 [**get3**](GraphSyncControllerApi.md#get3) | **GET** /accounts/{account_id}/graph-sync | 
-[**update**](GraphSyncControllerApi.md#update) | **PUT** /accounts/{account_id}/graph-sync | 
+[**update**](GraphSyncControllerApi.md#update) | **PUT** /accounts/{account_id}/graph-sync | Update the graph-sync binding, or attach an existing repository
 
 
 # **create1**
@@ -243,7 +243,9 @@ Name | Type | Description  | Notes
 # **update**
 > GraphSyncResponse update(account_id, graph_sync_request)
 
+Update the graph-sync binding, or attach an existing repository
 
+Updates the account's binding; only administrators and system clients may change `repository_name`. When the account has no binding, they attach the repository `repository_name` of the graph-sync organization as is: no repository, secret or project files are created, and `delete_project=true` never deletes it.
 
 ### Example
 
@@ -281,6 +283,7 @@ async with wordlift_client.ApiClient(configuration) as api_client:
     graph_sync_request = wordlift_client.GraphSyncRequest() # GraphSyncRequest | 
 
     try:
+        # Update the graph-sync binding, or attach an existing repository
         api_response = await api_instance.update(account_id, graph_sync_request)
         print("The response of GraphSyncControllerApi->update:\n")
         pprint(api_response)
@@ -309,13 +312,17 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: */*
+ - **Accept**: */*, application/problem+json
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | OK |  -  |
+**200** | The binding was updated. |  -  |
+**201** | The repository was attached; &#x60;Location&#x60; names the binding. |  -  |
+**404** | No such account, or no binding and the caller is neither an administrator nor a system client. |  -  |
+**409** | Another account of the repository uses &#x60;profile_name&#x60;, or the workload identity binding is on. |  -  |
+**422** | Invalid names, or the graph-sync organization has no such repository. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

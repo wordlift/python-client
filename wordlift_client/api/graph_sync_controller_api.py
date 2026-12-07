@@ -862,8 +862,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> GraphSyncResponse:
-        """update
+        """Update the graph-sync binding, or attach an existing repository
 
+        Updates the account's binding; only administrators and system clients may change `repository_name`. When the account has no binding, they attach the repository `repository_name` of the graph-sync organization as is: no repository, secret or project files are created, and `delete_project=true` never deletes it.
 
         :param account_id: (required)
         :type account_id: int
@@ -902,6 +903,10 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GraphSyncResponse",
+            '201': "GraphSyncResponse",
+            '404': None,
+            '409': None,
+            '422': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -932,8 +937,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[GraphSyncResponse]:
-        """update
+        """Update the graph-sync binding, or attach an existing repository
 
+        Updates the account's binding; only administrators and system clients may change `repository_name`. When the account has no binding, they attach the repository `repository_name` of the graph-sync organization as is: no repository, secret or project files are created, and `delete_project=true` never deletes it.
 
         :param account_id: (required)
         :type account_id: int
@@ -972,6 +978,10 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GraphSyncResponse",
+            '201': "GraphSyncResponse",
+            '404': None,
+            '409': None,
+            '422': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1002,8 +1012,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """update
+        """Update the graph-sync binding, or attach an existing repository
 
+        Updates the account's binding; only administrators and system clients may change `repository_name`. When the account has no binding, they attach the repository `repository_name` of the graph-sync organization as is: no repository, secret or project files are created, and `delete_project=true` never deletes it.
 
         :param account_id: (required)
         :type account_id: int
@@ -1042,6 +1053,10 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GraphSyncResponse",
+            '201': "GraphSyncResponse",
+            '404': None,
+            '409': None,
+            '422': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1086,7 +1101,8 @@ class GraphSyncControllerApi:
         # set the HTTP header `Accept`
         _header_params['Accept'] = self.api_client.select_header_accept(
             [
-                '*/*'
+                '*/*', 
+                'application/problem+json'
             ]
         )
 
