@@ -24,6 +24,9 @@ tags:
   name: Data URI
 - description: Import sitemaps to the KG
   name: Sitemap Imports
+- description: Exchanges a GitHub Actions OIDC token of a graph-sync job for a short-lived
+    key.
+  name: Token exchange
 - description: Manage Google Merchants
   name: Google Merchants
 - description: Data about performed search analytics synchronizations to the KG
@@ -73,6 +76,9 @@ tags:
   name: Vector Search Nodes
 - description: Manage account chunksets
   name: Account Chunksets
+- description: "Several named, revocable keys per account. Bearer token of the account's\
+    \ owner or of an administrator; keys get 403."
+  name: API keys
 - description: Create Internal Links.
   name: Internal Links
 - description: Manage redeem codes.
@@ -1173,6 +1179,343 @@ paths:
       summary: "Turn the binding on, or replace its settings"
       tags:
       - Workload identity
+  /accounts/{account_id}/key-events:
+    get:
+      description: "Who created, rotated, changed or revoked the account's keys, who\
+        \ exchanged tokens for ephemeral keys and who changed the graph-sync binding,\
+        \ newest first (to the millisecond). The IP address and User-Agent of administrators'\
+        \ events are shown to administrators only."
+      operationId: list_1
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - description: "Page size, 1 to 100."
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+          minimum: 1
+      - description: The cursor of the `next` link; omit for the first page.
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+      - description: "Only the events of this key, e.g. `key_01JEZ8M3Q4X5Y6Z7A8B9C0D1E2`."
+        in: query
+        name: key_id
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KeyEventPage'
+          description: A page of events.
+        "400":
+          content:
+            application/problem+json: {}
+          description: Invalid `limit` or `cursor`.
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid credentials.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: No such account.
+      security:
+      - OAuth2: []
+      summary: List the key events
+      tags:
+      - API keys
+  /accounts/{account_id}/keys:
+    get:
+      description: "Newest first, the account's original (legacy) key last. Never\
+        \ returns secrets."
+      operationId: list
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - description: "Page size, 1 to 100."
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+          minimum: 1
+      - description: The cursor of the `next` link; omit for the first page.
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+      - description: "Comma-separated statuses to include: `active`, `expired`, `revoked`.\
+          \ Default: all."
+        in: query
+        name: status
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KeyPage'
+          description: A page of keys.
+        "400":
+          content:
+            application/problem+json: {}
+          description: "Invalid `limit`, `cursor` or `status`."
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid credentials.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: "No such account, or no such key in the account."
+      security:
+      - OAuth2: []
+      summary: List the keys
+      tags:
+      - API keys
+    post:
+      description: "Returns the secret in this response only. Owners and administrators\
+        \ create `live` keys (at most 20 active per account); a `keys.write` service\
+        \ client creates `ephemeral` keys expiring within 24 hours. With `replaces`,\
+        \ rotates a key: the new key works at once and the replaced one stops at `replaces.expires_at`\
+        \ (7 days by default); the original key is never expired this way. Records\
+        \ audit events."
+      operationId: create_1
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - description: "A random UUID generated once per create: a retry with the same\
+          \ key and body within 24 hours replays the response, secret included, instead\
+          \ of creating another key. Not a UUID, or the same key with another body:\
+          \ 400; while the first request runs: 409."
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateKeyRequest'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatedKey'
+          description: "The key and its secret; `Cache-Control: no-store`."
+        "400":
+          content:
+            application/problem+json: {}
+          description: "An `Idempotency-Key` that is not a UUID, or one used with\
+            \ another body or account."
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid credentials.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: "No such account, or no such key in the account."
+        "409":
+          content:
+            application/problem+json: {}
+          description: "The account already has 20 active keys, the replaced key is\
+            \ not active, `replaces.expires_at` is set for the original key, or a\
+            \ request with this `Idempotency-Key` is running."
+        "422":
+          content:
+            application/problem+json: {}
+          description: "Invalid body, a scope other than `full`, an invalid `expires_at`,\
+            \ or a `replaces.key_id` that is not a live key or the original key of\
+            \ the account."
+      security:
+      - OAuth2: []
+      - ClientCredentials:
+        - keys.write
+      summary: Create a key
+      tags:
+      - API keys
+  /accounts/{account_id}/keys/{key_id}:
+    delete:
+      description: "Revokes the key now and purges the gateway's caches of it. Idempotent:\
+        \ `204` again for a revoked key. The key stays readable with `status: revoked`,\
+        \ for audit. The original (legacy) key cannot be revoked yet (`409`)."
+      operationId: revoke
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: key_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: The key is revoked.
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid credentials.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: "No such account, or no such key in the account."
+        "409":
+          content:
+            application/problem+json: {}
+          description: The original key is still used by WordLift services.
+      security:
+      - OAuth2: []
+      summary: Revoke a key
+      tags:
+      - API keys
+    get:
+      description: Never returns the secret.
+      operationId: get_2
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: key_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Key'
+          description: The key.
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid credentials.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: "No such account, or no such key in the account."
+      security:
+      - OAuth2: []
+      summary: Get a key
+      tags:
+      - API keys
+    patch:
+      description: "A JSON merge-patch (RFC 7396) of `name` and `expires_at`: the\
+        \ expiry may only move earlier, and neither may be removed. Purges the gateway's\
+        \ caches of the key when its expiry changes. Records an audit event. The original\
+        \ (legacy) key cannot be changed yet (`409`)."
+      operationId: update_1
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: key_id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/KeyPatch'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Key'
+          description: The changed key.
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid credentials.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "Not the account's owner nor an administrator, or a key."
+        "404":
+          content:
+            application/problem+json: {}
+          description: "No such account, or no such key in the account."
+        "409":
+          content:
+            application/problem+json: {}
+          description: "The key is revoked or expired, or it is the original key."
+        "422":
+          content:
+            application/problem+json: {}
+          description: "An invalid name, a `null` member, or a later expiry."
+      security:
+      - OAuth2: []
+      summary: Change a key
+      tags:
+      - API keys
   /accounts/{account_id}/oauth2/connectors/{connector_id}/authorization:
     delete:
       operationId: deleteAuthorization
@@ -1630,7 +1973,7 @@ paths:
     get:
       description: |
         The service will return a Web Data URI only for existing datasets. The Web Data URI is not guaranteed to exist (i.e. it may return 404).
-      operationId: get_2
+      operationId: get_3
       parameters:
       - description: The Web Page URL.
         in: query
@@ -2747,6 +3090,42 @@ paths:
         to provision.
       tags:
       - Subscriptions
+  /token-exchanges:
+    post:
+      description: "RFC 8693 token exchange: `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`,\
+        \ `subject_token` (GitHub OIDC token with `aud` `https://api.wordlift.io`),\
+        \ `subject_token_type=urn:ietf:params:oauth:token-type:jwt`, `audience=account:<account_id>`,\
+        \ optional `requested_token_type=urn:wordlift:params:oauth:token-type:api-key`\
+        \ and `scope=full`. The account's workload identity binding must accept the\
+        \ token's repository, workflow, ref and event. Returns an ephemeral `wle_`\
+        \ key once, with `Cache-Control: no-store`. At most 60 exchanges per binding\
+        \ per hour."
+      operationId: exchange
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenExchangeResponse'
+          description: The key.
+        "400":
+          content:
+            application/problem+json: {}
+          description: "Problem JSON with the RFC 6749 `error`: `invalid_request`,\
+            \ `unsupported_grant_type`, `invalid_grant` (the token does not verify,\
+            \ does not match the binding or was already exchanged), `invalid_target`\
+            \ (no binding of the account accepts the token's repository), `invalid_scope`."
+        "429":
+          content:
+            application/problem+json: {}
+          description: The binding's hourly limit is reached; see `Retry-After`.
+        "503":
+          content:
+            application/problem+json: {}
+          description: GitHub's keys or the replay guard are unreachable; see `Retry-After`.
+      summary: Exchange a GitHub Actions OIDC token for a key
+      tags:
+      - Token exchange
   /tokens:
     get:
       description: Get a token
@@ -3447,6 +3826,37 @@ components:
           type: string
         vector_model:
           type: string
+    CreateKeyRequest:
+      type: object
+      properties:
+        expires_at:
+          type: string
+          format: date-time
+          description: When the key stops working; `null` for no expiry. Service clients
+            must set it at most 24 hours ahead.
+          nullable: true
+        name:
+          type: string
+          description: A label for the key.
+          example: WordPress production
+          maxLength: 100
+          minLength: 0
+        replaces:
+          $ref: '#/components/schemas/KeyReplacement'
+        scopes:
+          type: array
+          description: "Defaults to `[\"full\"]`, the only scope accepted for now\
+            \ (other scopes: 422)."
+          items:
+            type: string
+            description: "Defaults to `[\"full\"]`, the only scope accepted for now\
+              \ (other scopes: 422)."
+            nullable: true
+          maxItems: 10
+          minItems: 1
+          nullable: true
+      required:
+      - name
     CreateUrlInspectionRequest:
       type: object
       description: A URL inspection request.
@@ -3456,6 +3866,18 @@ components:
           description: The URL to analyze.
       required:
       - url
+    CreatedKey:
+      type: object
+      allOf:
+      - $ref: '#/components/schemas/Key'
+      - type: object
+        properties:
+          secret:
+            type: string
+            description: "The key. Store it now: it cannot be shown again."
+      description: "The new key and its secret, shown only in this response."
+      required:
+      - secret
     DiagnosticPlugin:
       type: object
       description: Plugin Data used for diagnostics
@@ -3845,6 +4267,183 @@ components:
       - query
     JsonPatch:
       type: object
+    Key:
+      type: object
+      description: "An API key of the account, without its secret."
+      properties:
+        created_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_by:
+          $ref: '#/components/schemas/KeyActor'
+        display_hint:
+          type: string
+          description: "The start and end of the key, for humans."
+          example: wlk_AbCd…x9Z2
+        expires_at:
+          type: string
+          format: date-time
+          description: "`null`: no expiry."
+          nullable: true
+        id:
+          type: string
+          description: "`key_<ULID>`, or `key_legacy_<account_id>` for the account's\
+            \ original key."
+          example: key_01JEZ8M3Q4X5Y6Z7A8B9C0D1E2
+        kind:
+          type: string
+          description: "`live`, `ephemeral` (at most 24 h) or `legacy`."
+          enum:
+          - live
+          - ephemeral
+          - legacy
+          - live
+          - ephemeral
+          - legacy
+        last_used_at:
+          type: string
+          format: date-time
+          description: Updated at most every 15 minutes.
+          nullable: true
+        name:
+          type: string
+          description: The owner's label.
+          nullable: true
+        replaces_key_id:
+          type: string
+          description: "The key this one replaced, possibly the original key `key_legacy_<account_id>`."
+          nullable: true
+        revoked_at:
+          type: string
+          format: date-time
+          nullable: true
+        scopes:
+          type: array
+          description: What the key may do; `full` only for now.
+          items:
+            type: string
+            description: What the key may do; `full` only for now.
+        status:
+          type: string
+          enum:
+          - active
+          - expired
+          - revoked
+          - active
+          - expired
+          - revoked
+    KeyActor:
+      type: object
+      nullable: true
+      properties:
+        id:
+          type: string
+          nullable: true
+        type:
+          type: string
+    KeyEvent:
+      type: object
+      description: An audit event of the account's keys or graph-sync binding.
+      properties:
+        actor:
+          $ref: '#/components/schemas/KeyActor'
+        at:
+          type: string
+          format: date-time
+        details:
+          type: object
+          additionalProperties:
+            type: object
+            description: "Event-specific facts, e.g. the key's kind or the binding's\
+              \ repository."
+            nullable: true
+          description: "Event-specific facts, e.g. the key's kind or the binding's\
+            \ repository."
+          nullable: true
+        id:
+          type: string
+          example: evt_01JEZ8M3Q4X5Y6Z7A8B9C0D1E2
+        ip:
+          type: string
+          description: "The request's `X-Forwarded-For` chain as received (only the\
+            \ last entries, added by WordLift's proxies, are trustworthy), else the\
+            \ peer address; `null` on administrators' events unless the caller is\
+            \ one."
+          nullable: true
+        key_id:
+          type: string
+          description: The key the event is about; `null` for binding events.
+          nullable: true
+        type:
+          type: string
+          description: "What happened: `created`, `rotated`, `updated`, `revoked`,\
+            \ `exchanged`, `binding_created`, `binding_updated`, `binding_deleted`.\
+            \ Clients must accept other values."
+          example: created
+        user_agent:
+          type: string
+          description: '`null` on administrators'' events unless the caller is one.'
+          nullable: true
+    KeyEventPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyEvent'
+        next:
+          type: string
+          description: "The link to the next page, `null` on the last page."
+          nullable: true
+        self:
+          type: string
+          description: The link to this page.
+    KeyPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Key'
+        next:
+          type: string
+          description: "The link to the next page, `null` on the last page."
+          nullable: true
+        self:
+          type: string
+          description: The link to this page.
+    KeyPatch:
+      type: object
+      properties:
+        expires_at:
+          type: string
+          format: date-time
+          description: An earlier expiry; a time already past expires the key now.
+            It cannot be removed or moved later.
+        name:
+          type: string
+          description: A new label for the key.
+          example: WordPress staging
+    KeyReplacement:
+      type: object
+      description: "Rotation: the key the new one replaces, which stops working at\
+        \ `replaces.expires_at`."
+      nullable: true
+      properties:
+        expires_at:
+          type: string
+          format: date-time
+          description: "When the replaced key stops working: at most 30 days ahead,\
+            \ default 7 days; a time already past expires it now. Never moves an earlier\
+            \ expiry later. Must be absent for the original key, which stays active\
+            \ until it is revoked (409)."
+          nullable: true
+        key_id:
+          type: string
+          description: "An active `live` key of the account, or its original key `key_legacy_<account_id>`."
+      required:
+      - key_id
     KgEmbeddingRequest:
       type: object
       properties:
@@ -5075,6 +5674,31 @@ components:
             example: "[\"https://example.com/page1\",\"https://example.com/page2\"\
               ]"
           uniqueItems: true
+    TokenExchangeResponse:
+      type: object
+      description: "A short-lived key of the account, shown this once."
+      properties:
+        access_token:
+          type: string
+          description: "The `wle_` key; use it as `Authorization: Key <key>`."
+        expires_in:
+          type: integer
+          format: int32
+          description: Seconds until the key expires.
+          example: 21600
+        issuedTokenType:
+          type: string
+          example: urn:wordlift:params:oauth:token-type:api-key
+        key_id:
+          type: string
+          example: key_01JEZ8Q4ZC9V7M1T3W5Y7A9C1E
+        scope:
+          type: string
+          example: full
+        token_type:
+          type: string
+          description: Not an OAuth access token (RFC 8693 §2.2.1).
+          example: N_A
     TokenResponse:
       type: object
       description: The tokens to access a service
