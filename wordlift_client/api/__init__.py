@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from wordlift_client.api.api_keys_api import APIKeysApi
 from wordlift_client.api.account_api import AccountApi
 from wordlift_client.api.account_chunksets_api import AccountChunksetsApi
 from wordlift_client.api.account_graph_kpis_api import AccountGraphKPIsApi
@@ -79,6 +80,7 @@ from wordlift_client.api.sitemap_imports_api import SitemapImportsApi
 from wordlift_client.api.smart_contents_api import SmartContentsApi
 from wordlift_client.api.subscriptions_api import SubscriptionsApi
 from wordlift_client.api.summarizations_api import SummarizationsApi
+from wordlift_client.api.token_exchange_api import TokenExchangeApi
 from wordlift_client.api.tokens_api import TokensApi
 from wordlift_client.api.vector_search_nodes_api import VectorSearchNodesApi
 from wordlift_client.api.vector_search_queries_api import VectorSearchQueriesApi

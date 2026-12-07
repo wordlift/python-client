@@ -105,7 +105,9 @@ from wordlift_client.models.crawl_page_status import CrawlPageStatus
 from wordlift_client.models.crawler_http_validation_error import CrawlerHTTPValidationError
 from wordlift_client.models.crawler_validation_error import CrawlerValidationError
 from wordlift_client.models.create_embeddings_input import CreateEmbeddingsInput
+from wordlift_client.models.create_key_request import CreateKeyRequest
 from wordlift_client.models.create_url_inspection_request import CreateUrlInspectionRequest
+from wordlift_client.models.created_key import CreatedKey
 from wordlift_client.models.cursor_page import CursorPage
 from wordlift_client.models.decision_signals import DecisionSignals
 from wordlift_client.models.detected_schema import DetectedSchema
@@ -176,6 +178,13 @@ from wordlift_client.models.job_response import JobResponse
 from wordlift_client.models.job_status import JobStatus
 from wordlift_client.models.js_render_mode import JsRenderMode
 from wordlift_client.models.js_rendering import JsRendering
+from wordlift_client.models.key import Key
+from wordlift_client.models.key_actor import KeyActor
+from wordlift_client.models.key_event import KeyEvent
+from wordlift_client.models.key_event_page import KeyEventPage
+from wordlift_client.models.key_page import KeyPage
+from wordlift_client.models.key_patch import KeyPatch
+from wordlift_client.models.key_replacement import KeyReplacement
 from wordlift_client.models.kg_embedding_request import KgEmbeddingRequest
 from wordlift_client.models.kg_embedding_response import KgEmbeddingResponse
 from wordlift_client.models.kpi_create import KpiCreate
@@ -341,6 +350,7 @@ from wordlift_client.models.structured_data_expectation_response import Structur
 from wordlift_client.models.submit_fact_check200_response import SubmitFactCheck200Response
 from wordlift_client.models.submit_fact_check_request import SubmitFactCheckRequest
 from wordlift_client.models.submit_job_body import SubmitJobBody
+from wordlift_client.models.token_exchange_response import TokenExchangeResponse
 from wordlift_client.models.token_response import TokenResponse
 from wordlift_client.models.tokens import Tokens
 from wordlift_client.models.topic import Topic

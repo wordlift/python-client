@@ -4,11 +4,11 @@ All URIs are relative to *https://api.wordlift.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get21**](DataURIApi.md#get21) | **GET** /data-uri | Get the Web Data URI for a Web Page URL.
+[**get31**](DataURIApi.md#get31) | **GET** /data-uri | Get the Web Data URI for a Web Page URL.
 
 
-# **get21**
-> get21(u)
+# **get31**
+> get31(u)
 
 Get the Web Data URI for a Web Page URL.
 
@@ -48,9 +48,9 @@ async with wordlift_client.ApiClient(configuration) as api_client:
 
     try:
         # Get the Web Data URI for a Web Page URL.
-        await api_instance.get21(u)
+        await api_instance.get31(u)
     except Exception as e:
-        print("Exception when calling DataURIApi->get21: %s\n" % e)
+        print("Exception when calling DataURIApi->get31: %s\n" % e)
 ```
 
 
