@@ -1040,6 +1040,11 @@ paths:
       tags:
       - graph-sync-controller
     put:
+      description: "Updates the account's binding; only administrators and system\
+        \ clients may change `repository_name`. When the account has no binding, they\
+        \ attach the repository `repository_name` of the graph-sync organization as\
+        \ is: no repository, secret or project files are created, and `delete_project=true`\
+        \ never deletes it."
       operationId: update
       parameters:
       - in: path
@@ -1060,7 +1065,29 @@ paths:
             '*/*':
               schema:
                 $ref: '#/components/schemas/GraphSyncResponse'
-          description: OK
+          description: The binding was updated.
+        "201":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/GraphSyncResponse'
+          description: The repository was attached; `Location` names the binding.
+        "404":
+          content:
+            application/problem+json: {}
+          description: "No such account, or no binding and the caller is neither an\
+            \ administrator nor a system client."
+        "409":
+          content:
+            application/problem+json: {}
+          description: "Another account of the repository uses `profile_name`, or\
+            \ the workload identity binding is on."
+        "422":
+          content:
+            application/problem+json: {}
+          description: "Invalid names, or the graph-sync organization has no such\
+            \ repository."
+      summary: "Update the graph-sync binding, or attach an existing repository"
       tags:
       - graph-sync-controller
   /accounts/{account_id}/graph-sync/workload-identity:
@@ -4378,8 +4405,8 @@ components:
         type:
           type: string
           description: "What happened: `created`, `rotated`, `updated`, `revoked`,\
-            \ `exchanged`, `binding_created`, `binding_updated`, `binding_deleted`.\
-            \ Clients must accept other values."
+            \ `exchanged`, `binding_created`, `binding_updated`, `binding_deleted`,\
+            \ `graph_sync_attached`. Clients must accept other values."
           example: created
         user_agent:
           type: string
