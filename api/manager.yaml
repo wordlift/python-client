@@ -1697,6 +1697,90 @@ paths:
           description: No Content
       tags:
       - account-connector-field-controller
+  /accounts/{account_id}/platform-limit/consumptions:
+    get:
+      description: |
+        Get the Platform Consumption of the account's subscription, with the
+        account's own figures. Accepts the account key, a bearer token of a user
+        who owns the account, or a privileged token.
+      operationId: getAccountPlatformConsumption
+      parameters:
+      - description: WordLift account id.
+        in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: applies_to
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: include_subscription
+        required: false
+        schema:
+          type: boolean
+      - in: query
+        name: include_limit
+        required: false
+        schema:
+          type: boolean
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageWithLimits'
+          description: Found
+        "401":
+          description: Authentication Failure
+        "403":
+          description: The account key does not match the requested account.
+        "404":
+          description: "The caller cannot access the requested account, or it has\
+            \ no active subscription."
+      security:
+      - ApiKey: []
+      - OAuth2: []
+      summary: Get the Platform Consumption of an account
+      tags:
+      - Platform Consumptions
+  /accounts/{account_id}/stats:
+    get:
+      description: |
+        Get the statistics of the account, such as the number of products, product
+        groups and urls in the KG. Accepts the account key, a bearer token of a user
+        who owns the account, or a privileged token.
+      operationId: getAccountStats
+      parameters:
+      - description: WordLift account id.
+        in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountStats'
+          description: Found
+        "401":
+          description: Authentication Failure
+        "403":
+          description: The account key does not match the requested account.
+        "404":
+          description: The caller cannot access the requested account.
+      security:
+      - ApiKey: []
+      - OAuth2: []
+      summary: Get the Account statistics
+      tags:
+      - Account Stats
   /accounts/{id}:
     get:
       description: Get the account
@@ -3142,6 +3226,11 @@ paths:
             \ `unsupported_grant_type`, `invalid_grant` (the token does not verify,\
             \ does not match the binding or was already exchanged), `invalid_target`\
             \ (no binding of the account accepts the token's repository), `invalid_scope`."
+        "415":
+          content:
+            application/problem+json: {}
+          description: "The body is not `application/x-www-form-urlencoded` (RFC 8693\
+            \ §2.1), e.g. JSON."
         "429":
           content:
             application/problem+json: {}
