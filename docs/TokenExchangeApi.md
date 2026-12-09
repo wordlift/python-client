@@ -80,6 +80,7 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | The key. |  -  |
 **400** | Problem JSON with the RFC 6749 &#x60;error&#x60;: &#x60;invalid_request&#x60;, &#x60;unsupported_grant_type&#x60;, &#x60;invalid_grant&#x60; (the token does not verify, does not match the binding or was already exchanged), &#x60;invalid_target&#x60; (no binding of the account accepts the token&#39;s repository), &#x60;invalid_scope&#x60;. |  -  |
+**415** | The body is not &#x60;application/x-www-form-urlencoded&#x60; (RFC 8693 §2.1), e.g. JSON. |  -  |
 **429** | The binding&#39;s hourly limit is reached; see &#x60;Retry-After&#x60;. |  -  |
 **503** | GitHub&#39;s keys or the replay guard are unreachable; see &#x60;Retry-After&#x60;. |  -  |
 

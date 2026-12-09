@@ -89,6 +89,7 @@ class TokenExchangeApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TokenExchangeResponse",
             '400': None,
+            '415': None,
             '429': None,
             '503': None,
         }
@@ -155,6 +156,7 @@ class TokenExchangeApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TokenExchangeResponse",
             '400': None,
+            '415': None,
             '429': None,
             '503': None,
         }
@@ -221,6 +223,7 @@ class TokenExchangeApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TokenExchangeResponse",
             '400': None,
+            '415': None,
             '429': None,
             '503': None,
         }

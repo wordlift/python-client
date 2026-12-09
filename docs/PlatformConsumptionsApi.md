@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_or_update_my_platform_consumption**](PlatformConsumptionsApi.md#create_or_update_my_platform_consumption) | **PUT** /platform-limit/consumptions/me | Create or update the Platform Consumption
 [**delete_platform_consumption**](PlatformConsumptionsApi.md#delete_platform_consumption) | **DELETE** /platform-limit/consumptions/{referenceType}/{referenceId}/{appliesTo} | Delete Platform Consumption
 [**delete_platform_consumption_by_id**](PlatformConsumptionsApi.md#delete_platform_consumption_by_id) | **DELETE** /platform-limit/consumptions/{id} | Delete Platform Consumption by ID
+[**get_account_platform_consumption**](PlatformConsumptionsApi.md#get_account_platform_consumption) | **GET** /accounts/{account_id}/platform-limit/consumptions | Get the Platform Consumption of an account
 [**get_my_platform_consumption**](PlatformConsumptionsApi.md#get_my_platform_consumption) | **GET** /platform-limit/consumptions/me | Get the Platform Consumption
 
 
@@ -255,6 +256,97 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Done |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_account_platform_consumption**
+> PageWithLimits get_account_platform_consumption(account_id, applies_to, include_subscription=include_subscription, include_limit=include_limit)
+
+Get the Platform Consumption of an account
+
+Get the Platform Consumption of the account's subscription, with the account's own figures. Accepts the account key, a bearer token of a user who owns the account, or a privileged token. 
+
+### Example
+
+* OAuth Authentication (OAuth2):
+* Api Key Authentication (ApiKey):
+
+```python
+import wordlift_client
+from wordlift_client.models.page_with_limits import PageWithLimits
+from wordlift_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wordlift.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wordlift_client.Configuration(
+    host = "https://api.wordlift.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Configure API key authorization: ApiKey
+configuration.api_key['ApiKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKey'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with wordlift_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wordlift_client.PlatformConsumptionsApi(api_client)
+    account_id = 56 # int | WordLift account id.
+    applies_to = 'applies_to_example' # str | 
+    include_subscription = True # bool |  (optional)
+    include_limit = True # bool |  (optional)
+
+    try:
+        # Get the Platform Consumption of an account
+        api_response = await api_instance.get_account_platform_consumption(account_id, applies_to, include_subscription=include_subscription, include_limit=include_limit)
+        print("The response of PlatformConsumptionsApi->get_account_platform_consumption:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PlatformConsumptionsApi->get_account_platform_consumption: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **int**| WordLift account id. | 
+ **applies_to** | **str**|  | 
+ **include_subscription** | **bool**|  | [optional] 
+ **include_limit** | **bool**|  | [optional] 
+
+### Return type
+
+[**PageWithLimits**](PageWithLimits.md)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2), [ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Found |  -  |
+**401** | Authentication Failure |  -  |
+**403** | The account key does not match the requested account. |  -  |
+**404** | The caller cannot access the requested account, or it has no active subscription. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
