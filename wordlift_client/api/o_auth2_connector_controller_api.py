@@ -17,8 +17,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr
 from typing import List
+from typing_extensions import Annotated
 from wordlift_client.models.o_auth2_connector_response import OAuth2ConnectorResponse
 
 from wordlift_client.api_client import ApiClient, RequestSerialized
@@ -45,7 +46,7 @@ class OAuth2ConnectorControllerApi:
         connector_id: StrictStr,
         error: StrictStr,
         state: StrictStr,
-        code: StrictStr,
+        code: Annotated[str, Field(min_length=0, strict=True, max_length=2048)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -123,7 +124,7 @@ class OAuth2ConnectorControllerApi:
         connector_id: StrictStr,
         error: StrictStr,
         state: StrictStr,
-        code: StrictStr,
+        code: Annotated[str, Field(min_length=0, strict=True, max_length=2048)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -201,7 +202,7 @@ class OAuth2ConnectorControllerApi:
         connector_id: StrictStr,
         error: StrictStr,
         state: StrictStr,
-        code: StrictStr,
+        code: Annotated[str, Field(min_length=0, strict=True, max_length=2048)],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
