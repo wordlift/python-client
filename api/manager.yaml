@@ -1586,6 +1586,35 @@ paths:
           description: OK
       tags:
       - account-o-auth-2-connector-controller
+    put:
+      operationId: completeAuthorization
+      parameters:
+      - in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: connector_id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OAuth2ConnectorAuthorizationCompletion'
+        required: true
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/OAuth2ConnectorAuthorizationResponse'
+          description: OK
+      tags:
+      - account-o-auth-2-connector-controller
   /accounts/{account_id}/oauth2/connectors/{connector_id}/authorization-requests:
     post:
       operationId: createAuthorizationRequest
@@ -2788,6 +2817,8 @@ paths:
         required: true
         schema:
           type: string
+          maxLength: 2048
+          minLength: 0
       responses:
         "200":
           description: OK
@@ -5135,6 +5166,15 @@ components:
         refresh_token_value:
           type: string
           description: The Refresh Token Value
+    OAuth2ConnectorAuthorizationCompletion:
+      type: object
+      properties:
+        completion_code:
+          type: string
+          maxLength: 128
+          minLength: 0
+      required:
+      - completion_code
     OAuth2ConnectorAuthorizationRequest:
       type: object
       properties:
