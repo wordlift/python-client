@@ -120,12 +120,6 @@ paths:
           format: int32
           default: 10
           minimum: 1
-      - description: Filter accounts that can or cannot do Content Generation
-        in: query
-        name: can_content_generation
-        required: false
-        schema:
-          type: boolean
       - description: Add entity count data
         in: query
         name: include_entity_count
@@ -159,10 +153,9 @@ paths:
         required: false
         schema:
           type: string
-      - description: "Keep the accounts whose package type is one of these (repeat\
-          \ the parameter or separate the values with commas). Combined with `can_content_generation`\
-          \ with AND: only the package types matching both are kept. An unknown package\
-          \ type matches no account."
+      - description: Keep the accounts whose package type is one of these (repeat
+          the parameter or separate the values with commas). An unknown package type
+          matches no account.
         in: query
         name: package_type
         required: false
