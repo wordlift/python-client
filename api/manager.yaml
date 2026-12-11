@@ -4470,6 +4470,12 @@ components:
       type: object
       description: "An API key of the account, without its secret."
       properties:
+        compromised_at:
+          type: string
+          format: date-time
+          description: "When GitHub secret scanning found the key in public code;\
+            \ the key still works until it is revoked. `null`: not reported."
+          nullable: true
         created_at:
           type: string
           format: date-time
@@ -4578,7 +4584,8 @@ components:
           type: string
           description: "What happened: `created`, `rotated`, `updated`, `revoked`,\
             \ `exchanged`, `binding_created`, `binding_updated`, `binding_deleted`,\
-            \ `graph_sync_attached`. Clients must accept other values."
+            \ `graph_sync_attached`, `compromised` (GitHub secret scanning found the\
+            \ key in public code). Clients must accept other values."
           example: created
         user_agent:
           type: string
