@@ -95,7 +95,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_accounts**
-> PageActiveAccount list_accounts(cursor=cursor, limit=limit, can_content_generation=can_content_generation, include_entity_count=include_entity_count, include_all_accounts=include_all_accounts, include_subscription=include_subscription, url=url, ng_dataset_id=ng_dataset_id, package_type=package_type, q=q, user_id=user_id)
+> PageActiveAccount list_accounts(cursor=cursor, limit=limit, include_entity_count=include_entity_count, include_all_accounts=include_all_accounts, include_subscription=include_subscription, url=url, ng_dataset_id=ng_dataset_id, package_type=package_type, q=q, user_id=user_id)
 
 List
 
@@ -137,19 +137,18 @@ async with wordlift_client.ApiClient(configuration) as api_client:
     api_instance = wordlift_client.AccountsApi(api_client)
     cursor = 'cursor_example' # str | The cursor (optional)
     limit = 10 # int | The page size, at least 1. (optional) (default to 10)
-    can_content_generation = True # bool | Filter accounts that can or cannot do Content Generation (optional)
     include_entity_count = False # bool | Add entity count data (optional) (default to False)
     include_all_accounts = False # bool | Include all the accounts the user has access to (optional) (default to False)
     include_subscription = False # bool | Include the subscription data (optional) (default to False)
     url = 'url_example' # str | The URL (optional)
     ng_dataset_id = 'ng_dataset_id_example' # str | The dataset id (optional)
-    package_type = ['package_type_example'] # List[str] | Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account. (optional)
+    package_type = ['package_type_example'] # List[str] | Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account. (optional)
     q = 'q_example' # str | Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter. (optional)
     user_id = 56 # int | Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts. (optional)
 
     try:
         # List
-        api_response = await api_instance.list_accounts(cursor=cursor, limit=limit, can_content_generation=can_content_generation, include_entity_count=include_entity_count, include_all_accounts=include_all_accounts, include_subscription=include_subscription, url=url, ng_dataset_id=ng_dataset_id, package_type=package_type, q=q, user_id=user_id)
+        api_response = await api_instance.list_accounts(cursor=cursor, limit=limit, include_entity_count=include_entity_count, include_all_accounts=include_all_accounts, include_subscription=include_subscription, url=url, ng_dataset_id=ng_dataset_id, package_type=package_type, q=q, user_id=user_id)
         print("The response of AccountsApi->list_accounts:\n")
         pprint(api_response)
     except Exception as e:
@@ -165,13 +164,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cursor** | **str**| The cursor | [optional] 
  **limit** | **int**| The page size, at least 1. | [optional] [default to 10]
- **can_content_generation** | **bool**| Filter accounts that can or cannot do Content Generation | [optional] 
  **include_entity_count** | **bool**| Add entity count data | [optional] [default to False]
  **include_all_accounts** | **bool**| Include all the accounts the user has access to | [optional] [default to False]
  **include_subscription** | **bool**| Include the subscription data | [optional] [default to False]
  **url** | **str**| The URL | [optional] 
  **ng_dataset_id** | **str**| The dataset id | [optional] 
- **package_type** | [**List[str]**](str.md)| Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with &#x60;can_content_generation&#x60; with AND: only the package types matching both are kept. An unknown package type matches no account. | [optional] 
+ **package_type** | [**List[str]**](str.md)| Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account. | [optional] 
  **q** | **str**| Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, &#x60;%&#x60; and &#x60;_&#x60; match literally). A blank &#x60;q&#x60; adds no filter. | [optional] 
  **user_id** | **int**| Keep the accounts of this user. Honoured only for administrators with &#x60;include_all_accounts&#x3D;true&#x60;; ignored otherwise, any other caller gets only their own accounts. | [optional] 
 

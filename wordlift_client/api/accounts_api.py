@@ -312,13 +312,12 @@ class AccountsApi:
         self,
         cursor: Annotated[Optional[StrictStr], Field(description="The cursor")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The page size, at least 1.")] = None,
-        can_content_generation: Annotated[Optional[StrictBool], Field(description="Filter accounts that can or cannot do Content Generation")] = None,
         include_entity_count: Annotated[Optional[StrictBool], Field(description="Add entity count data")] = None,
         include_all_accounts: Annotated[Optional[StrictBool], Field(description="Include all the accounts the user has access to")] = None,
         include_subscription: Annotated[Optional[StrictBool], Field(description="Include the subscription data")] = None,
         url: Annotated[Optional[StrictStr], Field(description="The URL")] = None,
         ng_dataset_id: Annotated[Optional[StrictStr], Field(description="The dataset id")] = None,
-        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.")] = None,
+        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account.")] = None,
         q: Annotated[Optional[Annotated[str, Field(min_length=0, strict=True, max_length=255)]], Field(description="Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.")] = None,
         user_id: Annotated[Optional[StrictInt], Field(description="Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.")] = None,
         _request_timeout: Union[
@@ -342,8 +341,6 @@ class AccountsApi:
         :type cursor: str
         :param limit: The page size, at least 1.
         :type limit: int
-        :param can_content_generation: Filter accounts that can or cannot do Content Generation
-        :type can_content_generation: bool
         :param include_entity_count: Add entity count data
         :type include_entity_count: bool
         :param include_all_accounts: Include all the accounts the user has access to
@@ -354,7 +351,7 @@ class AccountsApi:
         :type url: str
         :param ng_dataset_id: The dataset id
         :type ng_dataset_id: str
-        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.
+        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account.
         :type package_type: List[str]
         :param q: Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.
         :type q: str
@@ -385,7 +382,6 @@ class AccountsApi:
         _param = self._list_accounts_serialize(
             cursor=cursor,
             limit=limit,
-            can_content_generation=can_content_generation,
             include_entity_count=include_entity_count,
             include_all_accounts=include_all_accounts,
             include_subscription=include_subscription,
@@ -421,13 +417,12 @@ class AccountsApi:
         self,
         cursor: Annotated[Optional[StrictStr], Field(description="The cursor")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The page size, at least 1.")] = None,
-        can_content_generation: Annotated[Optional[StrictBool], Field(description="Filter accounts that can or cannot do Content Generation")] = None,
         include_entity_count: Annotated[Optional[StrictBool], Field(description="Add entity count data")] = None,
         include_all_accounts: Annotated[Optional[StrictBool], Field(description="Include all the accounts the user has access to")] = None,
         include_subscription: Annotated[Optional[StrictBool], Field(description="Include the subscription data")] = None,
         url: Annotated[Optional[StrictStr], Field(description="The URL")] = None,
         ng_dataset_id: Annotated[Optional[StrictStr], Field(description="The dataset id")] = None,
-        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.")] = None,
+        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account.")] = None,
         q: Annotated[Optional[Annotated[str, Field(min_length=0, strict=True, max_length=255)]], Field(description="Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.")] = None,
         user_id: Annotated[Optional[StrictInt], Field(description="Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.")] = None,
         _request_timeout: Union[
@@ -451,8 +446,6 @@ class AccountsApi:
         :type cursor: str
         :param limit: The page size, at least 1.
         :type limit: int
-        :param can_content_generation: Filter accounts that can or cannot do Content Generation
-        :type can_content_generation: bool
         :param include_entity_count: Add entity count data
         :type include_entity_count: bool
         :param include_all_accounts: Include all the accounts the user has access to
@@ -463,7 +456,7 @@ class AccountsApi:
         :type url: str
         :param ng_dataset_id: The dataset id
         :type ng_dataset_id: str
-        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.
+        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account.
         :type package_type: List[str]
         :param q: Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.
         :type q: str
@@ -494,7 +487,6 @@ class AccountsApi:
         _param = self._list_accounts_serialize(
             cursor=cursor,
             limit=limit,
-            can_content_generation=can_content_generation,
             include_entity_count=include_entity_count,
             include_all_accounts=include_all_accounts,
             include_subscription=include_subscription,
@@ -530,13 +522,12 @@ class AccountsApi:
         self,
         cursor: Annotated[Optional[StrictStr], Field(description="The cursor")] = None,
         limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="The page size, at least 1.")] = None,
-        can_content_generation: Annotated[Optional[StrictBool], Field(description="Filter accounts that can or cannot do Content Generation")] = None,
         include_entity_count: Annotated[Optional[StrictBool], Field(description="Add entity count data")] = None,
         include_all_accounts: Annotated[Optional[StrictBool], Field(description="Include all the accounts the user has access to")] = None,
         include_subscription: Annotated[Optional[StrictBool], Field(description="Include the subscription data")] = None,
         url: Annotated[Optional[StrictStr], Field(description="The URL")] = None,
         ng_dataset_id: Annotated[Optional[StrictStr], Field(description="The dataset id")] = None,
-        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.")] = None,
+        package_type: Annotated[Optional[List[StrictStr]], Field(description="Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account.")] = None,
         q: Annotated[Optional[Annotated[str, Field(min_length=0, strict=True, max_length=255)]], Field(description="Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.")] = None,
         user_id: Annotated[Optional[StrictInt], Field(description="Keep the accounts of this user. Honoured only for administrators with `include_all_accounts=true`; ignored otherwise, any other caller gets only their own accounts.")] = None,
         _request_timeout: Union[
@@ -560,8 +551,6 @@ class AccountsApi:
         :type cursor: str
         :param limit: The page size, at least 1.
         :type limit: int
-        :param can_content_generation: Filter accounts that can or cannot do Content Generation
-        :type can_content_generation: bool
         :param include_entity_count: Add entity count data
         :type include_entity_count: bool
         :param include_all_accounts: Include all the accounts the user has access to
@@ -572,7 +561,7 @@ class AccountsApi:
         :type url: str
         :param ng_dataset_id: The dataset id
         :type ng_dataset_id: str
-        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). Combined with `can_content_generation` with AND: only the package types matching both are kept. An unknown package type matches no account.
+        :param package_type: Keep the accounts whose package type is one of these (repeat the parameter or separate the values with commas). An unknown package type matches no account.
         :type package_type: List[str]
         :param q: Case-insensitive search: keep the accounts whose URL or key contains this text (at most 255 characters, the trailing slash is ignored, `%` and `_` match literally). A blank `q` adds no filter.
         :type q: str
@@ -603,7 +592,6 @@ class AccountsApi:
         _param = self._list_accounts_serialize(
             cursor=cursor,
             limit=limit,
-            can_content_generation=can_content_generation,
             include_entity_count=include_entity_count,
             include_all_accounts=include_all_accounts,
             include_subscription=include_subscription,
@@ -634,7 +622,6 @@ class AccountsApi:
         self,
         cursor,
         limit,
-        can_content_generation,
         include_entity_count,
         include_all_accounts,
         include_subscription,
@@ -671,10 +658,6 @@ class AccountsApi:
         if limit is not None:
             
             _query_params.append(('limit', limit))
-            
-        if can_content_generation is not None:
-            
-            _query_params.append(('can_content_generation', can_content_generation))
             
         if include_entity_count is not None:
             
