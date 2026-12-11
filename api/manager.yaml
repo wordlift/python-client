@@ -216,6 +216,9 @@ paths:
       responses:
         "200":
           content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountInfo'
             application/vnd.wordlift.account-info.v2+json:
               schema:
                 $ref: '#/components/schemas/AccountInfo'
@@ -978,6 +981,9 @@ paths:
       - Account Graph KPIs
   /accounts/{account_id}/graph-sync:
     delete:
+      description: "Turn the account's workload identity binding off first (`DELETE\
+        \ .../workload-identity`): provisioning turns it on, and while it is on this\
+        \ answers 409."
       operationId: delete
       parameters:
       - in: path
@@ -994,7 +1000,15 @@ paths:
           default: false
       responses:
         "204":
-          description: No Content
+          description: The binding was removed.
+        "409":
+          content:
+            application/problem+json: {}
+          description: "The workload identity binding is on, other accounts use the\
+            \ repository, WordLift did not create it, or it no longer matches the\
+            \ binding."
+      summary: "Remove the graph-sync binding, and with `delete_project=true` the\
+        \ repository WordLift created"
       tags:
       - graph-sync-controller
     get:
@@ -1016,6 +1030,14 @@ paths:
       tags:
       - graph-sync-controller
     post:
+      description: "Creates the repository in the graph-sync organization, sets its\
+        \ `WORDLIFT_ACCOUNT_ID` variable and turns the account's workload identity\
+        \ binding on, so that its jobs exchange their OIDC token for short-lived keys:\
+        \ no WordLift key is stored in the repository. When the binding cannot be\
+        \ turned on, the repository is removed again. Bearer token of a user of the\
+        \ account, an administrator or a system client: keys get 403, as they may\
+        \ not turn GitHub access on. While the binding is on, `DELETE` answers 409.\
+        \ Records an audit event."
       operationId: create
       parameters:
       - in: path
@@ -1036,7 +1058,37 @@ paths:
             '*/*':
               schema:
                 $ref: '#/components/schemas/GraphSyncResponse'
-          description: OK
+          description: The project was provisioned.
+        "401":
+          content:
+            application/problem+json: {}
+          description: No valid credentials.
+        "403":
+          content:
+            application/problem+json: {}
+          description: "A key: keys may not turn GitHub access on."
+        "404":
+          content:
+            application/problem+json: {}
+          description: "No such account, the caller is not one of its users, or the\
+            \ project was removed meanwhile (`graph-sync-not-configured`)."
+        "409":
+          content:
+            application/problem+json: {}
+          description: "The account has a graph-sync project already, or the new repository\
+            \ changed meanwhile (`repository-id-mismatch`, `concurrent-change`); the\
+            \ project was cleaned up."
+        "422":
+          content:
+            application/problem+json: {}
+          description: "Invalid request, or GitHub no longer knows the new repository\
+            \ (`repository-not-found`); the project was cleaned up."
+        "502":
+          content:
+            application/problem+json: {}
+          description: "GitHub or the project generator failed, or the project was\
+            \ left without its binding: the detail says how to finish it."
+      summary: Provision the account's graph-sync project
       tags:
       - graph-sync-controller
     put:
