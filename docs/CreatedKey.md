@@ -6,6 +6,7 @@ The new key and its secret, shown only in this response.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**compromised_at** | **datetime** | When GitHub secret scanning found the key in public code; the key still works until it is revoked. &#x60;null&#x60;: not reported. | [optional] 
 **created_at** | **datetime** |  | [optional] 
 **created_by** | [**KeyActor**](KeyActor.md) |  | [optional] 
 **display_hint** | **str** | The start and end of the key, for humans. | [optional] 

@@ -29,6 +29,7 @@ class Key(BaseModel):
     """
     An API key of the account, without its secret.
     """ # noqa: E501
+    compromised_at: Optional[datetime] = Field(default=None, description="When GitHub secret scanning found the key in public code; the key still works until it is revoked. `null`: not reported.")
     created_at: Optional[datetime] = None
     created_by: Optional[KeyActor] = None
     display_hint: Optional[StrictStr] = Field(default=None, description="The start and end of the key, for humans.")
@@ -41,7 +42,7 @@ class Key(BaseModel):
     revoked_at: Optional[datetime] = None
     scopes: Optional[List[StrictStr]] = Field(default=None, description="What the key may do; `full` only for now.")
     status: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["created_at", "created_by", "display_hint", "expires_at", "id", "kind", "last_used_at", "name", "replaces_key_id", "revoked_at", "scopes", "status"]
+    __properties: ClassVar[List[str]] = ["compromised_at", "created_at", "created_by", "display_hint", "expires_at", "id", "kind", "last_used_at", "name", "replaces_key_id", "revoked_at", "scopes", "status"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -105,6 +106,11 @@ class Key(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of created_by
         if self.created_by:
             _dict['created_by'] = self.created_by.to_dict()
+        # set to None if compromised_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.compromised_at is None and "compromised_at" in self.model_fields_set:
+            _dict['compromised_at'] = None
+
         # set to None if created_at (nullable) is None
         # and model_fields_set contains the field
         if self.created_at is None and "created_at" in self.model_fields_set:
@@ -152,6 +158,7 @@ class Key(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "compromised_at": obj.get("compromised_at"),
             "created_at": obj.get("created_at"),
             "created_by": KeyActor.from_dict(obj["created_by"]) if obj.get("created_by") is not None else None,
             "display_hint": obj.get("display_hint"),

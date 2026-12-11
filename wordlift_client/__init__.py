@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.234.0"
+__version__ = "1.235.0"
 
 # import apis into sdk package
 from wordlift_client.api.api_keys_api import APIKeysApi
