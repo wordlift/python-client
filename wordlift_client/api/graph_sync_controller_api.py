@@ -58,8 +58,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> GraphSyncResponse:
-        """create1
+        """Provision the account's graph-sync project
 
+        Creates the repository in the graph-sync organization, sets its `WORDLIFT_ACCOUNT_ID` variable and turns the account's workload identity binding on, so that its jobs exchange their OIDC token for short-lived keys: no WordLift key is stored in the repository. When the binding cannot be turned on, the repository is removed again. Bearer token of a user of the account, an administrator or a system client: keys get 403, as they may not turn GitHub access on. While the binding is on, `DELETE` answers 409. Records an audit event.
 
         :param account_id: (required)
         :type account_id: int
@@ -98,6 +99,12 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GraphSyncResponse",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+            '502': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -128,8 +135,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[GraphSyncResponse]:
-        """create1
+        """Provision the account's graph-sync project
 
+        Creates the repository in the graph-sync organization, sets its `WORDLIFT_ACCOUNT_ID` variable and turns the account's workload identity binding on, so that its jobs exchange their OIDC token for short-lived keys: no WordLift key is stored in the repository. When the binding cannot be turned on, the repository is removed again. Bearer token of a user of the account, an administrator or a system client: keys get 403, as they may not turn GitHub access on. While the binding is on, `DELETE` answers 409. Records an audit event.
 
         :param account_id: (required)
         :type account_id: int
@@ -168,6 +176,12 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GraphSyncResponse",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+            '502': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -198,8 +212,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create1
+        """Provision the account's graph-sync project
 
+        Creates the repository in the graph-sync organization, sets its `WORDLIFT_ACCOUNT_ID` variable and turns the account's workload identity binding on, so that its jobs exchange their OIDC token for short-lived keys: no WordLift key is stored in the repository. When the binding cannot be turned on, the repository is removed again. Bearer token of a user of the account, an administrator or a system client: keys get 403, as they may not turn GitHub access on. While the binding is on, `DELETE` answers 409. Records an audit event.
 
         :param account_id: (required)
         :type account_id: int
@@ -238,6 +253,12 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GraphSyncResponse",
+            '401': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '422': None,
+            '502': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -282,7 +303,8 @@ class GraphSyncControllerApi:
         # set the HTTP header `Accept`
         _header_params['Accept'] = self.api_client.select_header_accept(
             [
-                '*/*'
+                '*/*', 
+                'application/problem+json'
             ]
         )
 
@@ -341,8 +363,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> None:
-        """delete
+        """Remove the graph-sync binding, and with `delete_project=true` the repository WordLift created
 
+        Turn the account's workload identity binding off first (`DELETE .../workload-identity`): provisioning turns it on, and while it is on this answers 409.
 
         :param account_id: (required)
         :type account_id: int
@@ -381,6 +404,7 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '409': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -411,8 +435,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[None]:
-        """delete
+        """Remove the graph-sync binding, and with `delete_project=true` the repository WordLift created
 
+        Turn the account's workload identity binding off first (`DELETE .../workload-identity`): provisioning turns it on, and while it is on this answers 409.
 
         :param account_id: (required)
         :type account_id: int
@@ -451,6 +476,7 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '409': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -481,8 +507,9 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """delete
+        """Remove the graph-sync binding, and with `delete_project=true` the repository WordLift created
 
+        Turn the account's workload identity binding off first (`DELETE .../workload-identity`): provisioning turns it on, and while it is on this answers 409.
 
         :param account_id: (required)
         :type account_id: int
@@ -521,6 +548,7 @@ class GraphSyncControllerApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '409': None,
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -564,6 +592,12 @@ class GraphSyncControllerApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'application/problem+json'
+            ]
+        )
 
 
         # authentication setting

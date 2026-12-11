@@ -4,8 +4,8 @@ All URIs are relative to *https://api.wordlift.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create1**](GraphSyncControllerApi.md#create1) | **POST** /accounts/{account_id}/graph-sync | 
-[**delete**](GraphSyncControllerApi.md#delete) | **DELETE** /accounts/{account_id}/graph-sync | 
+[**create1**](GraphSyncControllerApi.md#create1) | **POST** /accounts/{account_id}/graph-sync | Provision the account&#39;s graph-sync project
+[**delete**](GraphSyncControllerApi.md#delete) | **DELETE** /accounts/{account_id}/graph-sync | Remove the graph-sync binding, and with &#x60;delete_project&#x3D;true&#x60; the repository WordLift created
 [**get3**](GraphSyncControllerApi.md#get3) | **GET** /accounts/{account_id}/graph-sync | 
 [**update**](GraphSyncControllerApi.md#update) | **PUT** /accounts/{account_id}/graph-sync | Update the graph-sync binding, or attach an existing repository
 
@@ -13,7 +13,9 @@ Method | HTTP request | Description
 # **create1**
 > GraphSyncResponse create1(account_id, graph_sync_request)
 
+Provision the account's graph-sync project
 
+Creates the repository in the graph-sync organization, sets its `WORDLIFT_ACCOUNT_ID` variable and turns the account's workload identity binding on, so that its jobs exchange their OIDC token for short-lived keys: no WordLift key is stored in the repository. When the binding cannot be turned on, the repository is removed again. Bearer token of a user of the account, an administrator or a system client: keys get 403, as they may not turn GitHub access on. While the binding is on, `DELETE` answers 409. Records an audit event.
 
 ### Example
 
@@ -51,6 +53,7 @@ async with wordlift_client.ApiClient(configuration) as api_client:
     graph_sync_request = wordlift_client.GraphSyncRequest() # GraphSyncRequest | 
 
     try:
+        # Provision the account's graph-sync project
         api_response = await api_instance.create1(account_id, graph_sync_request)
         print("The response of GraphSyncControllerApi->create1:\n")
         pprint(api_response)
@@ -79,20 +82,28 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: */*
+ - **Accept**: */*, application/problem+json
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | OK |  -  |
+**200** | The project was provisioned. |  -  |
+**401** | No valid credentials. |  -  |
+**403** | A key: keys may not turn GitHub access on. |  -  |
+**404** | No such account, the caller is not one of its users, or the project was removed meanwhile (&#x60;graph-sync-not-configured&#x60;). |  -  |
+**409** | The account has a graph-sync project already, or the new repository changed meanwhile (&#x60;repository-id-mismatch&#x60;, &#x60;concurrent-change&#x60;); the project was cleaned up. |  -  |
+**422** | Invalid request, or GitHub no longer knows the new repository (&#x60;repository-not-found&#x60;); the project was cleaned up. |  -  |
+**502** | GitHub or the project generator failed, or the project was left without its binding: the detail says how to finish it. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete**
 > delete(account_id, delete_project=delete_project)
 
+Remove the graph-sync binding, and with `delete_project=true` the repository WordLift created
 
+Turn the account's workload identity binding off first (`DELETE .../workload-identity`): provisioning turns it on, and while it is on this answers 409.
 
 ### Example
 
@@ -128,6 +139,7 @@ async with wordlift_client.ApiClient(configuration) as api_client:
     delete_project = False # bool |  (optional) (default to False)
 
     try:
+        # Remove the graph-sync binding, and with `delete_project=true` the repository WordLift created
         await api_instance.delete(account_id, delete_project=delete_project)
     except Exception as e:
         print("Exception when calling GraphSyncControllerApi->delete: %s\n" % e)
@@ -154,13 +166,14 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/problem+json
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**204** | No Content |  -  |
+**204** | The binding was removed. |  -  |
+**409** | The workload identity binding is on, other accounts use the repository, WordLift did not create it, or it no longer matches the binding. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

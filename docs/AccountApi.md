@@ -147,7 +147,7 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/vnd.wordlift.account-info.v2+json
+ - **Accept**: application/json, application/vnd.wordlift.account-info.v2+json
 
 ### HTTP response details
 

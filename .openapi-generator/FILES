@@ -490,7 +490,6 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_o_auth2_connector_authorization_completion.py
 tox.ini
 wordlift_client/__init__.py
 wordlift_client/api/__init__.py
