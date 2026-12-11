@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create1**](GraphSyncControllerApi.md#create1) | **POST** /accounts/{account_id}/graph-sync | Provision the account&#39;s graph-sync project
 [**delete**](GraphSyncControllerApi.md#delete) | **DELETE** /accounts/{account_id}/graph-sync | Remove the graph-sync binding, and with &#x60;delete_project&#x3D;true&#x60; the repository WordLift created
-[**get3**](GraphSyncControllerApi.md#get3) | **GET** /accounts/{account_id}/graph-sync | 
+[**get2**](GraphSyncControllerApi.md#get2) | **GET** /accounts/{account_id}/graph-sync | 
 [**update**](GraphSyncControllerApi.md#update) | **PUT** /accounts/{account_id}/graph-sync | Update the graph-sync binding, or attach an existing repository
 
 
@@ -177,8 +177,8 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **get3**
-> GraphSyncResponse get3(account_id)
+# **get2**
+> GraphSyncResponse get2(account_id)
 
 
 
@@ -216,11 +216,11 @@ async with wordlift_client.ApiClient(configuration) as api_client:
     account_id = 56 # int | 
 
     try:
-        api_response = await api_instance.get3(account_id)
-        print("The response of GraphSyncControllerApi->get3:\n")
+        api_response = await api_instance.get2(account_id)
+        print("The response of GraphSyncControllerApi->get2:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling GraphSyncControllerApi->get3: %s\n" % e)
+        print("Exception when calling GraphSyncControllerApi->get2: %s\n" % e)
 ```
 
 

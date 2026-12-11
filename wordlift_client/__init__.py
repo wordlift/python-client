@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.233.0"
+__version__ = "1.234.0"
 
 # import apis into sdk package
 from wordlift_client.api.api_keys_api import APIKeysApi
@@ -36,17 +36,6 @@ from wordlift_client.api.botify_crawl_imports_api import BotifyCrawlImportsApi
 from wordlift_client.api.classifications_api import ClassificationsApi
 from wordlift_client.api.content_evaluations_api import ContentEvaluationsApi
 from wordlift_client.api.content_expansions_api import ContentExpansionsApi
-from wordlift_client.api.content_generation_completion_api import ContentGenerationCompletionApi
-from wordlift_client.api.content_generation_fields_api import ContentGenerationFieldsApi
-from wordlift_client.api.content_generation_models_api import ContentGenerationModelsApi
-from wordlift_client.api.content_generation_presets_api import ContentGenerationPresetsApi
-from wordlift_client.api.content_generation_records_api import ContentGenerationRecordsApi
-from wordlift_client.api.content_generation_records_export_api import ContentGenerationRecordsExportApi
-from wordlift_client.api.content_generation_renders_api import ContentGenerationRendersApi
-from wordlift_client.api.content_generation_stats_api import ContentGenerationStatsApi
-from wordlift_client.api.content_generation_syncs_api import ContentGenerationSyncsApi
-from wordlift_client.api.content_generation_word_biases_api import ContentGenerationWordBiasesApi
-from wordlift_client.api.content_generations_api import ContentGenerationsApi
 from wordlift_client.api.custom_domains_api import CustomDomainsApi
 from wordlift_client.api.data_uri_api import DataURIApi
 from wordlift_client.api.dataset_api import DatasetApi
@@ -84,17 +73,13 @@ from wordlift_client.api.platform_limits_api import PlatformLimitsApi
 from wordlift_client.api.plugin_diagnostics_api import PluginDiagnosticsApi
 from wordlift_client.api.plugin_events_api import PluginEventsApi
 from wordlift_client.api.query_fan_out_api import QueryFanOutApi
-from wordlift_client.api.question_and_answer_sets_api import QuestionAndAnswerSetsApi
-from wordlift_client.api.questions_and_answers_api import QuestionsAndAnswersApi
 from wordlift_client.api.redeem_codes_api import RedeemCodesApi
 from wordlift_client.api.resolve_api import ResolveApi
-from wordlift_client.api.rules_api import RulesApi
 from wordlift_client.api.segment_globs_api import SegmentGlobsApi
 from wordlift_client.api.segment_urls_api import SegmentURLsApi
 from wordlift_client.api.segments_api import SegmentsApi
 from wordlift_client.api.sitemap_generator_api import SitemapGeneratorApi
 from wordlift_client.api.sitemap_imports_api import SitemapImportsApi
-from wordlift_client.api.smart_contents_api import SmartContentsApi
 from wordlift_client.api.subscriptions_api import SubscriptionsApi
 from wordlift_client.api.summarizations_api import SummarizationsApi
 from wordlift_client.api.token_exchange_api import TokenExchangeApi
@@ -132,7 +117,6 @@ from wordlift_client.exceptions import ApiException
 
 # import models into sdk package
 from wordlift_client.models.ai_visibility_analysis_result import AIVisibilityAnalysisResult
-from wordlift_client.models.accepted_answer import AcceptedAnswer
 from wordlift_client.models.account import Account
 from wordlift_client.models.account_info import AccountInfo
 from wordlift_client.models.account_stats import AccountStats
@@ -187,7 +171,6 @@ from wordlift_client.models.chunkset_request import ChunksetRequest
 from wordlift_client.models.chunkset_response import ChunksetResponse
 from wordlift_client.models.classification_request import ClassificationRequest
 from wordlift_client.models.classification_response import ClassificationResponse
-from wordlift_client.models.completion_request import CompletionRequest
 from wordlift_client.models.content_evaluation_request import ContentEvaluationRequest
 from wordlift_client.models.content_evaluation_response import ContentEvaluationResponse
 from wordlift_client.models.content_evaluation_response_metadata import ContentEvaluationResponseMetadata
@@ -205,9 +188,6 @@ from wordlift_client.models.content_evaluations_validation_error import ContentE
 from wordlift_client.models.content_expansion_request import ContentExpansionRequest
 from wordlift_client.models.content_expansion_response import ContentExpansionResponse
 from wordlift_client.models.content_freshness import ContentFreshness
-from wordlift_client.models.content_generation import ContentGeneration
-from wordlift_client.models.content_generation_request import ContentGenerationRequest
-from wordlift_client.models.content_generation_stats import ContentGenerationStats
 from wordlift_client.models.content_structure import ContentStructure
 from wordlift_client.models.crawl_job_create_response import CrawlJobCreateResponse
 from wordlift_client.models.crawl_job_input import CrawlJobInput
@@ -306,7 +286,6 @@ from wordlift_client.models.kg_embedding_response import KgEmbeddingResponse
 from wordlift_client.models.kpi_create import KpiCreate
 from wordlift_client.models.kpi_response import KpiResponse
 from wordlift_client.models.kpi_totals import KpiTotals
-from wordlift_client.models.level_enum import LevelEnum
 from wordlift_client.models.link_group import LinkGroup
 from wordlift_client.models.link_group_response import LinkGroupResponse
 from wordlift_client.models.list_check_summary_by_check_response import ListCheckSummaryByCheckResponse
@@ -336,8 +315,6 @@ from wordlift_client.models.merchant_entry import MerchantEntry
 from wordlift_client.models.merchant_request import MerchantRequest
 from wordlift_client.models.merchant_sync import MerchantSync
 from wordlift_client.models.merchant_view import MerchantView
-from wordlift_client.models.model import Model
-from wordlift_client.models.model_field import ModelField
 from wordlift_client.models.monitor_check_name import MonitorCheckName
 from wordlift_client.models.monitor_http_validation_error import MonitorHTTPValidationError
 from wordlift_client.models.monitor_response import MonitorResponse
@@ -366,42 +343,29 @@ from wordlift_client.models.page_artifact_query_item import PageArtifactQueryIte
 from wordlift_client.models.page_artifact_query_request import PageArtifactQueryRequest
 from wordlift_client.models.page_artifact_query_response import PageArtifactQueryResponse
 from wordlift_client.models.page_artifact_query_result_item import PageArtifactQueryResultItem
-from wordlift_client.models.page_content_generation import PageContentGeneration
-from wordlift_client.models.page_field import PageField
 from wordlift_client.models.page_merchant_entry import PageMerchantEntry
 from wordlift_client.models.page_merchant_sync import PageMerchantSync
 from wordlift_client.models.page_merchant_view import PageMerchantView
-from wordlift_client.models.page_model import PageModel
 from wordlift_client.models.page_o_auth2_authorized_client import PageOAuth2AuthorizedClient
 from wordlift_client.models.page_platform_limit import PagePlatformLimit
-from wordlift_client.models.page_preset import PagePreset
-from wordlift_client.models.page_record import PageRecord
-from wordlift_client.models.page_rule import PageRule
 from wordlift_client.models.page_vector_search_query_response_item import PageVectorSearchQueryResponseItem
 from wordlift_client.models.page_website import PageWebsite
 from wordlift_client.models.page_website_search import PageWebsiteSearch
 from wordlift_client.models.page_with_limits import PageWithLimits
-from wordlift_client.models.page_word import PageWord
 from wordlift_client.models.pagination_info import PaginationInfo
 from wordlift_client.models.platform_limit import PlatformLimit
 from wordlift_client.models.platform_limit_request import PlatformLimitRequest
-from wordlift_client.models.preset import Preset
 from wordlift_client.models.problem import Problem
 from wordlift_client.models.problem_detail import ProblemDetail
-from wordlift_client.models.project_type import ProjectType
 from wordlift_client.models.properties import Properties
 from wordlift_client.models.provision_subscription_request import ProvisionSubscriptionRequest
 from wordlift_client.models.provisioned_subscription import ProvisionedSubscription
 from wordlift_client.models.proxy_mode import ProxyMode
 from wordlift_client.models.proxy_tier import ProxyTier
 from wordlift_client.models.query_coverage_output import QueryCoverageOutput
-from wordlift_client.models.question_and_answer import QuestionAndAnswer
-from wordlift_client.models.question_and_answer_set import QuestionAndAnswerSet
 from wordlift_client.models.quick_win import QuickWin
 from wordlift_client.models.quick_wins_result import QuickWinsResult
 from wordlift_client.models.rank_entities import RankEntities
-from wordlift_client.models.record import Record
-from wordlift_client.models.render_request import RenderRequest
 from wordlift_client.models.render_wait_until import RenderWaitUntil
 from wordlift_client.models.replace_account_monitor_item import ReplaceAccountMonitorItem
 from wordlift_client.models.replace_expectation_segments_request import ReplaceExpectationSegmentsRequest
@@ -433,15 +397,12 @@ from wordlift_client.models.response200_create_expectation_accounts_account_id_m
 from wordlift_client.models.response_create_expectation_accounts_account_id_monitoring_expectations_post import ResponseCreateExpectationAccountsAccountIdMonitoringExpectationsPost
 from wordlift_client.models.response_get_expectation_accounts_account_id_monitoring_expectations_expectation_id_get import ResponseGetExpectationAccountsAccountIdMonitoringExpectationsExpectationIdGet
 from wordlift_client.models.response_list_website_pages_websites_host_pages_get import ResponseListWebsitePagesWebsitesHostPagesGet
-from wordlift_client.models.rule import Rule
-from wordlift_client.models.rule_request import RuleRequest
 from wordlift_client.models.run_create import RunCreate
 from wordlift_client.models.run_finalize import RunFinalize
 from wordlift_client.models.run_progress_update import RunProgressUpdate
 from wordlift_client.models.run_response import RunResponse
 from wordlift_client.models.run_status import RunStatus
 from wordlift_client.models.schema_recommendation import SchemaRecommendation
-from wordlift_client.models.scope import Scope
 from wordlift_client.models.segment_glob_response import SegmentGlobResponse
 from wordlift_client.models.segment_order_by import SegmentOrderBy
 from wordlift_client.models.segment_request import SegmentRequest
@@ -453,8 +414,6 @@ from wordlift_client.models.segment_url_response import SegmentUrlResponse
 from wordlift_client.models.seo_fundamentals import SeoFundamentals
 from wordlift_client.models.site_files import SiteFiles
 from wordlift_client.models.sitemap_import_request import SitemapImportRequest
-from wordlift_client.models.smart_content_project import SmartContentProject
-from wordlift_client.models.smart_content_request import SmartContentRequest
 from wordlift_client.models.snapshot_list_response import SnapshotListResponse
 from wordlift_client.models.snapshot_response import SnapshotResponse
 from wordlift_client.models.sort_direction import SortDirection
@@ -472,14 +431,8 @@ from wordlift_client.models.token_response import TokenResponse
 from wordlift_client.models.tokens import Tokens
 from wordlift_client.models.topic import Topic
 from wordlift_client.models.update_account_request import UpdateAccountRequest
-from wordlift_client.models.update_question_and_answer_request import UpdateQuestionAndAnswerRequest
-from wordlift_client.models.update_record_request import UpdateRecordRequest
-from wordlift_client.models.update_records_request import UpdateRecordsRequest
 from wordlift_client.models.user_entity import UserEntity
 from wordlift_client.models.validation_error import ValidationError
-from wordlift_client.models.validation_fix import ValidationFix
-from wordlift_client.models.validation_result import ValidationResult
-from wordlift_client.models.validation_type_enum import ValidationTypeEnum
 from wordlift_client.models.vector_search_query_request import VectorSearchQueryRequest
 from wordlift_client.models.vector_search_query_response_item import VectorSearchQueryResponseItem
 from wordlift_client.models.vector_search_query_response_item_fields_value_inner import VectorSearchQueryResponseItemFieldsValueInner
@@ -494,7 +447,6 @@ from wordlift_client.models.web_page_imports_http_validation_error import WebPag
 from wordlift_client.models.web_page_imports_validation_error import WebPageImportsValidationError
 from wordlift_client.models.web_page_scrape_request import WebPageScrapeRequest
 from wordlift_client.models.web_page_scrape_response import WebPageScrapeResponse
-from wordlift_client.models.webpage_properties import WebpageProperties
 from wordlift_client.models.website import Website
 from wordlift_client.models.website_page_artifact_response import WebsitePageArtifactResponse
 from wordlift_client.models.website_page_list_response import WebsitePageListResponse
@@ -503,13 +455,7 @@ from wordlift_client.models.website_page_response import WebsitePageResponse
 from wordlift_client.models.website_page_summary import WebsitePageSummary
 from wordlift_client.models.website_search import WebsiteSearch
 from wordlift_client.models.well_known_files import WellKnownFiles
-from wordlift_client.models.what_operand_lhs import WhatOperandLhs
-from wordlift_client.models.what_operator import WhatOperator
-from wordlift_client.models.when_operator import WhenOperator
 from wordlift_client.models.with_limits import WithLimits
-from wordlift_client.models.word import Word
 from wordlift_client.models.word_lift_problem import WordLiftProblem
-from wordlift_client.models.word_repetition_data import WordRepetitionData
-from wordlift_client.models.word_request import WordRequest
 from wordlift_client.models.workload_identity_binding import WorkloadIdentityBinding
 from wordlift_client.models.workload_identity_binding_request import WorkloadIdentityBindingRequest
