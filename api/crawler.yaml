@@ -4,7 +4,7 @@ info:
   summary: WordLift crawler API
   description: API for creating, listing, and inspecting crawl jobs. This schema is
     generated from FastAPI route/model annotations.
-  version: 0.17.1
+  version: 1.0.0
 paths:
   /crawl-jobs:
     post:
@@ -1116,15 +1116,6 @@ components:
             escalation. For cache hits, the tier of the fetch that produced the cached
             content. Null when the fetch worker did not respond, or for cache entries
             stored before the tier was recorded.
-        html:
-          anyOf:
-          - type: string
-          - type: 'null'
-          title: Html
-          description: 'Deprecated: same value as `body`, which also carries non-HTML
-            bodies.'
-          deprecated: true
-          readOnly: true
         har_truncated:
           type: boolean
           title: Har Truncated
