@@ -41,6 +41,308 @@ class PlatformConsumptionsApi:
 
 
     @validate_call
+    async def create_or_update_account_platform_consumption(
+        self,
+        account_id: Annotated[StrictInt, Field(description="WordLift account id.")],
+        applies_to: Annotated[str, Field(min_length=0, strict=True, max_length=100)],
+        consumption_to_add: Optional[Annotated[int, Field(le=1000000, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PageWithLimits:
+        """Add to the Platform Consumption of an account
+
+        Add `consumption_to_add` to the account's consumption of `applies_to`, and return the updated consumptions: the REST form of `PUT /me`, for callers that may act on several accounts. The gateway meters user bearers with it. Accepts the account key, a bearer token of a user who owns the account, or a privileged token. 
+
+        :param account_id: WordLift account id. (required)
+        :type account_id: int
+        :param applies_to: (required)
+        :type applies_to: str
+        :param consumption_to_add:
+        :type consumption_to_add: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_or_update_account_platform_consumption_serialize(
+            account_id=account_id,
+            applies_to=applies_to,
+            consumption_to_add=consumption_to_add,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PageWithLimits",
+            '401': None,
+            '403': None,
+            '404': None,
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def create_or_update_account_platform_consumption_with_http_info(
+        self,
+        account_id: Annotated[StrictInt, Field(description="WordLift account id.")],
+        applies_to: Annotated[str, Field(min_length=0, strict=True, max_length=100)],
+        consumption_to_add: Optional[Annotated[int, Field(le=1000000, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PageWithLimits]:
+        """Add to the Platform Consumption of an account
+
+        Add `consumption_to_add` to the account's consumption of `applies_to`, and return the updated consumptions: the REST form of `PUT /me`, for callers that may act on several accounts. The gateway meters user bearers with it. Accepts the account key, a bearer token of a user who owns the account, or a privileged token. 
+
+        :param account_id: WordLift account id. (required)
+        :type account_id: int
+        :param applies_to: (required)
+        :type applies_to: str
+        :param consumption_to_add:
+        :type consumption_to_add: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_or_update_account_platform_consumption_serialize(
+            account_id=account_id,
+            applies_to=applies_to,
+            consumption_to_add=consumption_to_add,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PageWithLimits",
+            '401': None,
+            '403': None,
+            '404': None,
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def create_or_update_account_platform_consumption_without_preload_content(
+        self,
+        account_id: Annotated[StrictInt, Field(description="WordLift account id.")],
+        applies_to: Annotated[str, Field(min_length=0, strict=True, max_length=100)],
+        consumption_to_add: Optional[Annotated[int, Field(le=1000000, strict=True, ge=1)]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Add to the Platform Consumption of an account
+
+        Add `consumption_to_add` to the account's consumption of `applies_to`, and return the updated consumptions: the REST form of `PUT /me`, for callers that may act on several accounts. The gateway meters user bearers with it. Accepts the account key, a bearer token of a user who owns the account, or a privileged token. 
+
+        :param account_id: WordLift account id. (required)
+        :type account_id: int
+        :param applies_to: (required)
+        :type applies_to: str
+        :param consumption_to_add:
+        :type consumption_to_add: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_or_update_account_platform_consumption_serialize(
+            account_id=account_id,
+            applies_to=applies_to,
+            consumption_to_add=consumption_to_add,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PageWithLimits",
+            '401': None,
+            '403': None,
+            '404': None,
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_or_update_account_platform_consumption_serialize(
+        self,
+        account_id,
+        applies_to,
+        consumption_to_add,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if account_id is not None:
+            _path_params['account_id'] = account_id
+        # process the query parameters
+        if applies_to is not None:
+            
+            _query_params.append(('applies_to', applies_to))
+            
+        if consumption_to_add is not None:
+            
+            _query_params.append(('consumption_to_add', consumption_to_add))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'application/json'
+            ]
+        )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'ApiKey'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/accounts/{account_id}/platform-limit/consumptions',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     async def create_or_update_my_platform_consumption(
         self,
         applies_to: StrictStr,
