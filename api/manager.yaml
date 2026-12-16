@@ -1821,6 +1821,58 @@ paths:
       summary: Get the Platform Consumption of an account
       tags:
       - Platform Consumptions
+    put:
+      description: |
+        Add `consumption_to_add` to the account's consumption of `applies_to`,
+        and return the updated consumptions: the REST form of `PUT /me`, for
+        callers that may act on several accounts. The gateway meters user
+        bearers with it. Accepts the account key, a bearer token of a user who
+        owns the account, or a privileged token.
+      operationId: createOrUpdateAccountPlatformConsumption
+      parameters:
+      - description: WordLift account id.
+        in: path
+        name: account_id
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: applies_to
+        required: true
+        schema:
+          type: string
+          maxLength: 100
+          minLength: 0
+      - in: query
+        name: consumption_to_add
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+          maximum: 1000000
+          minimum: 1
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageWithLimits'
+          description: Updated
+        "401":
+          description: Authentication Failure
+        "403":
+          description: The account key does not match the requested account.
+        "404":
+          description: "The caller cannot access the requested account, or it has\
+            \ no active subscription."
+      security:
+      - ApiKey: []
+      - OAuth2: []
+      summary: Add to the Platform Consumption of an account
+      tags:
+      - Platform Consumptions
   /accounts/{account_id}/stats:
     get:
       description: |
