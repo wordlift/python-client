@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: WordLift Monitor API
-  version: 4.3.0
+  version: 4.6.0
 paths:
   /accounts/{account_id}/monitoring/monitors:
     post:
@@ -1862,6 +1862,22 @@ paths:
         description: Return only monitor statuses matched by the given segment's matchers.
           Pass 'unassigned' to match monitor statuses matched by no segment. Omitted
           or empty returns the aggregate (unscoped) view.
+      - name: check_state
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: array
+            items:
+              type: string
+          - type: 'null'
+          description: Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>`
+            (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`).
+            An invalid value matches nothing.
+          title: Check State
+        description: Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>`
+          (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`).
+          An invalid value matches nothing.
       - name: order_by
         in: query
         required: false
