@@ -170,7 +170,6 @@ Class | Method | HTTP request | Description
 *GraphQLApi* | [**graphql_using_post**](docs/GraphQLApi.md#graphql_using_post) | **POST** /graphql | Query
 *IncludeExcludesApi* | [**list_include_excludes**](docs/IncludeExcludesApi.md#list_include_excludes) | **GET** /accounts/me/include-excludes | List
 *IncludeExcludesApi* | [**update_include_excludes**](docs/IncludeExcludesApi.md#update_include_excludes) | **PUT** /accounts/me/include-excludes | Update
-*InspectorApi* | [**get**](docs/InspectorApi.md#get) | **GET** /inspect | Inspect
 *InternalLinksApi* | [**create_internal_link**](docs/InternalLinksApi.md#create_internal_link) | **POST** /internal-links | Create
 *InternalLinksApi* | [**create_internal_link_suggestion**](docs/InternalLinksApi.md#create_internal_link_suggestion) | **POST** /internal-links/suggestions | Suggest
 *JobsApi* | [**create_crawl_job_crawl_jobs_post**](docs/JobsApi.md#create_crawl_job_crawl_jobs_post) | **POST** /crawl-jobs | Create crawl job
@@ -441,7 +440,6 @@ Class | Method | HTTP request | Description
  - [IncludeExclude](docs/IncludeExclude.md)
  - [IncludeExcludeRequest](docs/IncludeExcludeRequest.md)
  - [InlineDataset](docs/InlineDataset.md)
- - [InspectResponse](docs/InspectResponse.md)
  - [InternalLink](docs/InternalLink.md)
  - [InternalLinkDestination](docs/InternalLinkDestination.md)
  - [InternalLinkRequest](docs/InternalLinkRequest.md)

@@ -35,7 +35,6 @@ from wordlift_client.api.google_search_console_api import GoogleSearchConsoleApi
 from wordlift_client.api.google_search_console_searches_api import GoogleSearchConsoleSearchesApi
 from wordlift_client.api.graph_ql_api import GraphQLApi
 from wordlift_client.api.include_excludes_api import IncludeExcludesApi
-from wordlift_client.api.inspector_api import InspectorApi
 from wordlift_client.api.internal_links_api import InternalLinksApi
 from wordlift_client.api.jobs_api import JobsApi
 from wordlift_client.api.link_groups_api import LinkGroupsApi
