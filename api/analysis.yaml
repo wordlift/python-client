@@ -22,8 +22,6 @@ tags:
     description: Analyze entity gaps.
   - name: Analyses
     description: Perform content analysis.
-  - name: Content Expansions
-    description: Expand Content.
 paths:
   /v2/analyze:
     post:
@@ -137,40 +135,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AnalysesResponse"
-      security:
-        - ApiKey: []
-  /content-expansions:
-    post:
-      tags:
-        - Content Expansions
-      summary: Create
-      description: Create a Content Expansion
-      operationId: createContentExpansion
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ContentExpansionRequest"
-        required: true
-      responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ContentExpansionResponse"
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ContentExpansionResponse"
-        "500":
-          description: "Uh oh, something went wrong"
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ContentExpansionResponse"
       security:
         - ApiKey: []
   /analysis/analyses:
@@ -523,35 +487,6 @@ components:
         entity_description:
           type: string
           description: The entity description.
-    ContentExpansionRequest:
-      required:
-        - entities
-        - openai_key
-        - url
-      type: object
-      properties:
-        url:
-          type: string
-          description: The target URL.
-          format: url
-        entities:
-          uniqueItems: true
-          type: array
-          description: A list of entity labels.
-          items:
-            type: string
-            description: A list of entity labels.
-        openai_key:
-          type: string
-          description: The OpenAI key.
-      description: The Content Expansion request.
-    ContentExpansionResponse:
-      type: object
-      properties:
-        completion:
-          type: string
-          description: The completion.
-      description: A Content Expansion response.
     AnalysesRequest:
       type: object
       properties:

@@ -18,7 +18,6 @@ from wordlift_client.api.autocomplete_api import AutocompleteApi
 from wordlift_client.api.botify_crawl_imports_api import BotifyCrawlImportsApi
 from wordlift_client.api.classifications_api import ClassificationsApi
 from wordlift_client.api.content_evaluations_api import ContentEvaluationsApi
-from wordlift_client.api.content_expansions_api import ContentExpansionsApi
 from wordlift_client.api.custom_domains_api import CustomDomainsApi
 from wordlift_client.api.data_uri_api import DataURIApi
 from wordlift_client.api.dataset_api import DatasetApi

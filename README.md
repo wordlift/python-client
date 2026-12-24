@@ -132,7 +132,6 @@ Class | Method | HTTP request | Description
 *BotifyCrawlImportsApi* | [**create_botify_crawl_import**](docs/BotifyCrawlImportsApi.md#create_botify_crawl_import) | **POST** /botify-crawl-imports | Create
 *ClassificationsApi* | [**classify_using_post**](docs/ClassificationsApi.md#classify_using_post) | **POST** /classification/classify | Create
 *ContentEvaluationsApi* | [**evaluate_content_api_content_evaluations_post**](docs/ContentEvaluationsApi.md#evaluate_content_api_content_evaluations_post) | **POST** /content-evaluations | Evaluate Content
-*ContentExpansionsApi* | [**create_content_expansion**](docs/ContentExpansionsApi.md#create_content_expansion) | **POST** /content-expansions | Create
 *CustomDomainsApi* | [**validate**](docs/CustomDomainsApi.md#validate) | **POST** /validations | Validate
 *DataURIApi* | [**get31**](docs/DataURIApi.md#get31) | **GET** /data-uri | Get the Web Data URI for a Web Page URL.
 *DatasetApi* | [**create_or_update_entities1**](docs/DatasetApi.md#create_or_update_entities1) | **POST** /dataset/batch | Create or update many
@@ -364,8 +363,6 @@ Class | Method | HTTP request | Description
  - [ContentEvaluationResponseQualityScoreBreakdownSeoTopEntitiesValueInner](docs/ContentEvaluationResponseQualityScoreBreakdownSeoTopEntitiesValueInner.md)
  - [ContentEvaluationsHTTPValidationError](docs/ContentEvaluationsHTTPValidationError.md)
  - [ContentEvaluationsValidationError](docs/ContentEvaluationsValidationError.md)
- - [ContentExpansionRequest](docs/ContentExpansionRequest.md)
- - [ContentExpansionResponse](docs/ContentExpansionResponse.md)
  - [ContentFreshness](docs/ContentFreshness.md)
  - [ContentStructure](docs/ContentStructure.md)
  - [CrawlJobCreateResponse](docs/CrawlJobCreateResponse.md)
