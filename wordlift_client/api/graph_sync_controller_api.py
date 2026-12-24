@@ -624,7 +624,7 @@ class GraphSyncControllerApi:
 
 
     @validate_call
-    async def get2(
+    async def get1(
         self,
         account_id: StrictInt,
         _request_timeout: Union[
@@ -640,7 +640,7 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> GraphSyncResponse:
-        """get2
+        """get1
 
 
         :param account_id: (required)
@@ -667,7 +667,7 @@ class GraphSyncControllerApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get2_serialize(
+        _param = self._get1_serialize(
             account_id=account_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -690,7 +690,7 @@ class GraphSyncControllerApi:
 
 
     @validate_call
-    async def get2_with_http_info(
+    async def get1_with_http_info(
         self,
         account_id: StrictInt,
         _request_timeout: Union[
@@ -706,7 +706,7 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[GraphSyncResponse]:
-        """get2
+        """get1
 
 
         :param account_id: (required)
@@ -733,7 +733,7 @@ class GraphSyncControllerApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get2_serialize(
+        _param = self._get1_serialize(
             account_id=account_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -756,7 +756,7 @@ class GraphSyncControllerApi:
 
 
     @validate_call
-    async def get2_without_preload_content(
+    async def get1_without_preload_content(
         self,
         account_id: StrictInt,
         _request_timeout: Union[
@@ -772,7 +772,7 @@ class GraphSyncControllerApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get2
+        """get1
 
 
         :param account_id: (required)
@@ -799,7 +799,7 @@ class GraphSyncControllerApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get2_serialize(
+        _param = self._get1_serialize(
             account_id=account_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -817,7 +817,7 @@ class GraphSyncControllerApi:
         return response_data.response
 
 
-    def _get2_serialize(
+    def _get1_serialize(
         self,
         account_id,
         _request_auth,

@@ -185,8 +185,6 @@ docs/IncludeExclude.md
 docs/IncludeExcludeRequest.md
 docs/IncludeExcludesApi.md
 docs/InlineDataset.md
-docs/InspectResponse.md
-docs/InspectorApi.md
 docs/InternalLink.md
 docs/InternalLinkDestination.md
 docs/InternalLinkRequest.md
@@ -249,7 +247,6 @@ docs/MerchantSync.md
 docs/MerchantSyncsApi.md
 docs/MerchantView.md
 docs/MerchantsApi.md
-docs/MicrodataApi.md
 docs/MonitorCheckName.md
 docs/MonitorCheckSummaryApi.md
 docs/MonitorChecksApi.md
@@ -479,7 +476,6 @@ wordlift_client/api/google_search_console_searches_api.py
 wordlift_client/api/graph_ql_api.py
 wordlift_client/api/graph_sync_controller_api.py
 wordlift_client/api/include_excludes_api.py
-wordlift_client/api/inspector_api.py
 wordlift_client/api/internal_links_api.py
 wordlift_client/api/jobs_api.py
 wordlift_client/api/jobs_api.py
@@ -488,7 +484,6 @@ wordlift_client/api/link_groups_api.py
 wordlift_client/api/long_tails_api.py
 wordlift_client/api/merchant_syncs_api.py
 wordlift_client/api/merchants_api.py
-wordlift_client/api/microdata_api.py
 wordlift_client/api/monitor_check_summary_api.py
 wordlift_client/api/monitor_checks_api.py
 wordlift_client/api/monitor_runs_api.py
@@ -673,7 +668,6 @@ wordlift_client/models/image_accessibility.py
 wordlift_client/models/include_exclude.py
 wordlift_client/models/include_exclude_request.py
 wordlift_client/models/inline_dataset.py
-wordlift_client/models/inspect_response.py
 wordlift_client/models/internal_link.py
 wordlift_client/models/internal_link_destination.py
 wordlift_client/models/internal_link_request.py
