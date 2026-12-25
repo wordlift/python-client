@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from typing import List
-from wordlift_client.models.monitor_check_name import MonitorCheckName
+from wordlift_client.models.monitor_check_item import MonitorCheckItem
 
 from wordlift_client.api_client import ApiClient, RequestSerialized
 from wordlift_client.api_response import ApiResponse
@@ -53,10 +53,10 @@ class MonitorChecksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[MonitorCheckName]:
+    ) -> List[MonitorCheckItem]:
         """List Checks
 
-        List check identifiers — stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
+        List checks and the monitor types each runs on. Names are stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -88,7 +88,7 @@ class MonitorChecksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[MonitorCheckName]",
+            '200': "List[MonitorCheckItem]",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -116,10 +116,10 @@ class MonitorChecksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[MonitorCheckName]]:
+    ) -> ApiResponse[List[MonitorCheckItem]]:
         """List Checks
 
-        List check identifiers — stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
+        List checks and the monitor types each runs on. Names are stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -151,7 +151,7 @@ class MonitorChecksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[MonitorCheckName]",
+            '200': "List[MonitorCheckItem]",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -182,7 +182,7 @@ class MonitorChecksApi:
     ) -> RESTResponseType:
         """List Checks
 
-        List check identifiers — stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
+        List checks and the monitor types each runs on. Names are stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -214,7 +214,7 @@ class MonitorChecksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[MonitorCheckName]",
+            '200': "List[MonitorCheckItem]",
         }
         response_data = await self.api_client.call_api(
             *_param,

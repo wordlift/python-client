@@ -244,6 +244,7 @@ docs/MerchantSync.md
 docs/MerchantSyncsApi.md
 docs/MerchantView.md
 docs/MerchantsApi.md
+docs/MonitorCheckItem.md
 docs/MonitorCheckName.md
 docs/MonitorCheckSummaryApi.md
 docs/MonitorChecksApi.md
@@ -430,6 +431,7 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_monitor_check_item.py
 tox.ini
 wordlift_client/__init__.py
 wordlift_client/api/__init__.py
@@ -716,6 +718,7 @@ wordlift_client/models/merchant_entry.py
 wordlift_client/models/merchant_request.py
 wordlift_client/models/merchant_sync.py
 wordlift_client/models/merchant_view.py
+wordlift_client/models/monitor_check_item.py
 wordlift_client/models/monitor_check_name.py
 wordlift_client/models/monitor_http_validation_error.py
 wordlift_client/models/monitor_response.py

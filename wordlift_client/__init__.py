@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.244.0"
+__version__ = "1.245.0"
 
 # import apis into sdk package
 from wordlift_client.api.api_keys_api import APIKeysApi
@@ -309,6 +309,7 @@ from wordlift_client.models.merchant_entry import MerchantEntry
 from wordlift_client.models.merchant_request import MerchantRequest
 from wordlift_client.models.merchant_sync import MerchantSync
 from wordlift_client.models.merchant_view import MerchantView
+from wordlift_client.models.monitor_check_item import MonitorCheckItem
 from wordlift_client.models.monitor_check_name import MonitorCheckName
 from wordlift_client.models.monitor_http_validation_error import MonitorHTTPValidationError
 from wordlift_client.models.monitor_response import MonitorResponse

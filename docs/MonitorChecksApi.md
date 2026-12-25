@@ -8,11 +8,11 @@ Method | HTTP request | Description
 
 
 # **list_checks_checks_get**
-> List[MonitorCheckName] list_checks_checks_get()
+> List[MonitorCheckItem] list_checks_checks_get()
 
 List Checks
 
-List check identifiers — stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
+List checks and the monitor types each runs on. Names are stable ids, not display labels; the UI maps them to its own labels/i18n. Deployment metadata, not tenant data, so the endpoint is unauthenticated like ``/health``.
 
 ### Example
 
@@ -20,7 +20,7 @@ List check identifiers — stable ids, not display labels; the UI maps them to i
 
 ```python
 import wordlift_client
-from wordlift_client.models.monitor_check_name import MonitorCheckName
+from wordlift_client.models.monitor_check_item import MonitorCheckItem
 from wordlift_client.rest import ApiException
 from pprint import pprint
 
@@ -63,7 +63,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**List[MonitorCheckName]**](MonitorCheckName.md)
+[**List[MonitorCheckItem]**](MonitorCheckItem.md)
 
 ### Authorization
 
