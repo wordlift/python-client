@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: WordLift Monitor API
-  version: 4.6.0
+  version: 4.10.2
 paths:
   /accounts/{account_id}/monitoring/monitors:
     post:
@@ -1621,9 +1621,12 @@ paths:
       tags:
       - Monitor Checks
       summary: List Checks
-      description: "List check identifiers \u2014 stable ids, not display labels;\
-        \ the UI maps\nthem to its own labels/i18n. Deployment metadata, not tenant\
-        \ data, so the\nendpoint is unauthenticated like ``/health``."
+      description: 'List checks and the monitor types each runs on. Names are stable
+        ids, not display labels; the UI maps
+
+        them to its own labels/i18n. Deployment metadata, not tenant data, so the
+
+        endpoint is unauthenticated like ``/health``.'
       operationId: list_checks_checks_get
       responses:
         '200':
@@ -1632,7 +1635,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/MonitorCheckName'
+                  $ref: '#/components/schemas/MonitorCheckItem'
                 type: array
                 title: Response List Checks Checks Get
   /accounts/{account_id}/monitoring/checks/summary/by-check:
@@ -2665,6 +2668,20 @@ components:
       - items
       - total
       title: ListSegmentsResponse
+    MonitorCheckItem:
+      properties:
+        name:
+          $ref: '#/components/schemas/MonitorCheckName'
+        monitor_types:
+          items:
+            $ref: '#/components/schemas/ResourceType'
+          type: array
+          title: Monitor Types
+      type: object
+      required:
+      - name
+      - monitor_types
+      title: MonitorCheckItem
     MonitorCheckName:
       type: string
       enum:
