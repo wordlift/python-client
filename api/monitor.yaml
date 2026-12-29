@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: WordLift Monitor API
-  version: 4.10.4
+  version: 4.12.0
 paths:
   /accounts/{account_id}/monitoring/monitors:
     post:
@@ -1881,6 +1881,22 @@ paths:
         description: Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>`
           (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`).
           An invalid value matches nothing.
+      - name: expectation_outcome
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Filter by expectation outcome, as one value (if repeated,
+            the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]`
+            for every or at least one expectation, ignoring skipped and not yet evaluated
+            ones (e.g. `all:fail:required`). An invalid value matches nothing.'
+          title: Expectation Outcome
+        description: 'Filter by expectation outcome, as one value (if repeated, the
+          last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]`
+          for every or at least one expectation, ignoring skipped and not yet evaluated
+          ones (e.g. `all:fail:required`). An invalid value matches nothing.'
       - name: order_by
         in: query
         required: false
