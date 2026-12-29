@@ -720,6 +720,7 @@ class MonitorStatusApi:
         monitor_type: Annotated[Optional[ResourceType], Field(description="Return only statuses of monitors of this type (e.g. `page` to exclude site-wide `account` monitors). Omitted returns every monitor type.")] = None,
         segment_id: Annotated[Optional[StrictStr], Field(description="Return only monitor statuses matched by the given segment's matchers. Pass 'unassigned' to match monitor statuses matched by no segment. Omitted or empty returns the aggregate (unscoped) view.")] = None,
         check_state: Annotated[Optional[List[StrictStr]], Field(description="Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>` (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`). An invalid value matches nothing.")] = None,
+        expectation_outcome: Annotated[Optional[StrictStr], Field(description="Filter by expectation outcome, as one value (if repeated, the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]` for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. `all:fail:required`). An invalid value matches nothing.")] = None,
         order_by: Annotated[Optional[MonitorStatusOrderBy], Field(description="Field to sort by.")] = None,
         sort: Annotated[Optional[SortDirection], Field(description="Sort direction.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Opaque pagination cursor from a previous response.")] = None,
@@ -752,6 +753,8 @@ class MonitorStatusApi:
         :type segment_id: str
         :param check_state: Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>` (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`). An invalid value matches nothing.
         :type check_state: List[str]
+        :param expectation_outcome: Filter by expectation outcome, as one value (if repeated, the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]` for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. `all:fail:required`). An invalid value matches nothing.
+        :type expectation_outcome: str
         :param order_by: Field to sort by.
         :type order_by: MonitorStatusOrderBy
         :param sort: Sort direction.
@@ -789,6 +792,7 @@ class MonitorStatusApi:
             monitor_type=monitor_type,
             segment_id=segment_id,
             check_state=check_state,
+            expectation_outcome=expectation_outcome,
             order_by=order_by,
             sort=sort,
             cursor=cursor,
@@ -823,6 +827,7 @@ class MonitorStatusApi:
         monitor_type: Annotated[Optional[ResourceType], Field(description="Return only statuses of monitors of this type (e.g. `page` to exclude site-wide `account` monitors). Omitted returns every monitor type.")] = None,
         segment_id: Annotated[Optional[StrictStr], Field(description="Return only monitor statuses matched by the given segment's matchers. Pass 'unassigned' to match monitor statuses matched by no segment. Omitted or empty returns the aggregate (unscoped) view.")] = None,
         check_state: Annotated[Optional[List[StrictStr]], Field(description="Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>` (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`). An invalid value matches nothing.")] = None,
+        expectation_outcome: Annotated[Optional[StrictStr], Field(description="Filter by expectation outcome, as one value (if repeated, the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]` for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. `all:fail:required`). An invalid value matches nothing.")] = None,
         order_by: Annotated[Optional[MonitorStatusOrderBy], Field(description="Field to sort by.")] = None,
         sort: Annotated[Optional[SortDirection], Field(description="Sort direction.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Opaque pagination cursor from a previous response.")] = None,
@@ -855,6 +860,8 @@ class MonitorStatusApi:
         :type segment_id: str
         :param check_state: Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>` (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`). An invalid value matches nothing.
         :type check_state: List[str]
+        :param expectation_outcome: Filter by expectation outcome, as one value (if repeated, the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]` for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. `all:fail:required`). An invalid value matches nothing.
+        :type expectation_outcome: str
         :param order_by: Field to sort by.
         :type order_by: MonitorStatusOrderBy
         :param sort: Sort direction.
@@ -892,6 +899,7 @@ class MonitorStatusApi:
             monitor_type=monitor_type,
             segment_id=segment_id,
             check_state=check_state,
+            expectation_outcome=expectation_outcome,
             order_by=order_by,
             sort=sort,
             cursor=cursor,
@@ -926,6 +934,7 @@ class MonitorStatusApi:
         monitor_type: Annotated[Optional[ResourceType], Field(description="Return only statuses of monitors of this type (e.g. `page` to exclude site-wide `account` monitors). Omitted returns every monitor type.")] = None,
         segment_id: Annotated[Optional[StrictStr], Field(description="Return only monitor statuses matched by the given segment's matchers. Pass 'unassigned' to match monitor statuses matched by no segment. Omitted or empty returns the aggregate (unscoped) view.")] = None,
         check_state: Annotated[Optional[List[StrictStr]], Field(description="Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>` (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`). An invalid value matches nothing.")] = None,
+        expectation_outcome: Annotated[Optional[StrictStr], Field(description="Filter by expectation outcome, as one value (if repeated, the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]` for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. `all:fail:required`). An invalid value matches nothing.")] = None,
         order_by: Annotated[Optional[MonitorStatusOrderBy], Field(description="Field to sort by.")] = None,
         sort: Annotated[Optional[SortDirection], Field(description="Sort direction.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="Opaque pagination cursor from a previous response.")] = None,
@@ -958,6 +967,8 @@ class MonitorStatusApi:
         :type segment_id: str
         :param check_state: Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>` (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`). An invalid value matches nothing.
         :type check_state: List[str]
+        :param expectation_outcome: Filter by expectation outcome, as one value (if repeated, the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]` for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. `all:fail:required`). An invalid value matches nothing.
+        :type expectation_outcome: str
         :param order_by: Field to sort by.
         :type order_by: MonitorStatusOrderBy
         :param sort: Sort direction.
@@ -995,6 +1006,7 @@ class MonitorStatusApi:
             monitor_type=monitor_type,
             segment_id=segment_id,
             check_state=check_state,
+            expectation_outcome=expectation_outcome,
             order_by=order_by,
             sort=sort,
             cursor=cursor,
@@ -1024,6 +1036,7 @@ class MonitorStatusApi:
         monitor_type,
         segment_id,
         check_state,
+        expectation_outcome,
         order_by,
         sort,
         cursor,
@@ -1071,6 +1084,10 @@ class MonitorStatusApi:
         if check_state is not None:
             
             _query_params.append(('check_state', check_state))
+            
+        if expectation_outcome is not None:
+            
+            _query_params.append(('expectation_outcome', expectation_outcome))
             
         if order_by is not None:
             

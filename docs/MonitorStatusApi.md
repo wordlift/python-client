@@ -183,7 +183,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_monitor_statuses_accounts_account_id_monitoring_status_get**
-> ListMonitorStatusResponse list_monitor_statuses_accounts_account_id_monitoring_status_get(account_id, url=url, status=status, monitor_type=monitor_type, segment_id=segment_id, check_state=check_state, order_by=order_by, sort=sort, cursor=cursor, limit=limit)
+> ListMonitorStatusResponse list_monitor_statuses_accounts_account_id_monitoring_status_get(account_id, url=url, status=status, monitor_type=monitor_type, segment_id=segment_id, check_state=check_state, expectation_outcome=expectation_outcome, order_by=order_by, sort=sort, cursor=cursor, limit=limit)
 
 List Monitor Statuses
 
@@ -228,6 +228,7 @@ async with wordlift_client.ApiClient(configuration) as api_client:
     monitor_type = wordlift_client.ResourceType() # ResourceType | Return only statuses of monitors of this type (e.g. `page` to exclude site-wide `account` monitors). Omitted returns every monitor type. (optional)
     segment_id = 'segment_id_example' # str | Return only monitor statuses matched by the given segment's matchers. Pass 'unassigned' to match monitor statuses matched by no segment. Omitted or empty returns the aggregate (unscoped) view. (optional)
     check_state = ['check_state_example'] # List[str] | Filter by check state, as `<check_name>:<OK|WARN|FAIL|SKIPPED>` (repeatable, matching any, e.g. `?check_state=title_check:FAIL&check_state=canonical_check:WARN`). An invalid value matches nothing. (optional)
+    expectation_outcome = 'expectation_outcome_example' # str | Filter by expectation outcome, as one value (if repeated, the last one is used): `<expectation_id>:<pass|fail|skipped>`, or `<all|any>:<pass|fail>[:<required|recommended>]` for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. `all:fail:required`). An invalid value matches nothing. (optional)
     order_by = wordlift_client.MonitorStatusOrderBy() # MonitorStatusOrderBy | Field to sort by. (optional)
     sort = wordlift_client.SortDirection() # SortDirection | Sort direction. (optional)
     cursor = 'cursor_example' # str | Opaque pagination cursor from a previous response. (optional)
@@ -235,7 +236,7 @@ async with wordlift_client.ApiClient(configuration) as api_client:
 
     try:
         # List Monitor Statuses
-        api_response = await api_instance.list_monitor_statuses_accounts_account_id_monitoring_status_get(account_id, url=url, status=status, monitor_type=monitor_type, segment_id=segment_id, check_state=check_state, order_by=order_by, sort=sort, cursor=cursor, limit=limit)
+        api_response = await api_instance.list_monitor_statuses_accounts_account_id_monitoring_status_get(account_id, url=url, status=status, monitor_type=monitor_type, segment_id=segment_id, check_state=check_state, expectation_outcome=expectation_outcome, order_by=order_by, sort=sort, cursor=cursor, limit=limit)
         print("The response of MonitorStatusApi->list_monitor_statuses_accounts_account_id_monitoring_status_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -255,6 +256,7 @@ Name | Type | Description  | Notes
  **monitor_type** | [**ResourceType**](.md)| Return only statuses of monitors of this type (e.g. &#x60;page&#x60; to exclude site-wide &#x60;account&#x60; monitors). Omitted returns every monitor type. | [optional] 
  **segment_id** | **str**| Return only monitor statuses matched by the given segment&#39;s matchers. Pass &#39;unassigned&#39; to match monitor statuses matched by no segment. Omitted or empty returns the aggregate (unscoped) view. | [optional] 
  **check_state** | [**List[str]**](str.md)| Filter by check state, as &#x60;&lt;check_name&gt;:&lt;OK|WARN|FAIL|SKIPPED&gt;&#x60; (repeatable, matching any, e.g. &#x60;?check_state&#x3D;title_check:FAIL&amp;check_state&#x3D;canonical_check:WARN&#x60;). An invalid value matches nothing. | [optional] 
+ **expectation_outcome** | **str**| Filter by expectation outcome, as one value (if repeated, the last one is used): &#x60;&lt;expectation_id&gt;:&lt;pass|fail|skipped&gt;&#x60;, or &#x60;&lt;all|any&gt;:&lt;pass|fail&gt;[:&lt;required|recommended&gt;]&#x60; for every or at least one expectation, ignoring skipped and not yet evaluated ones (e.g. &#x60;all:fail:required&#x60;). An invalid value matches nothing. | [optional] 
  **order_by** | [**MonitorStatusOrderBy**](.md)| Field to sort by. | [optional] 
  **sort** | [**SortDirection**](.md)| Sort direction. | [optional] 
  **cursor** | **str**| Opaque pagination cursor from a previous response. | [optional] 
