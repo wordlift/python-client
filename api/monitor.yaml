@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: WordLift Monitor API
-  version: 4.10.2
+  version: 4.10.4
 paths:
   /accounts/{account_id}/monitoring/monitors:
     post:
@@ -1616,7 +1616,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /checks:
+  /monitoring/checks:
     get:
       tags:
       - Monitor Checks
@@ -1627,7 +1627,7 @@ paths:
         them to its own labels/i18n. Deployment metadata, not tenant data, so the
 
         endpoint is unauthenticated like ``/health``.'
-      operationId: list_checks_checks_get
+      operationId: list_checks_monitoring_checks_get
       responses:
         '200':
           description: Successful Response
@@ -1637,7 +1637,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/MonitorCheckItem'
                 type: array
-                title: Response List Checks Checks Get
+                title: Response List Checks Monitoring Checks Get
   /accounts/{account_id}/monitoring/checks/summary/by-check:
     get:
       tags:
