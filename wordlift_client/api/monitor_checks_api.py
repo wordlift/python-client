@@ -39,7 +39,7 @@ class MonitorChecksApi:
 
 
     @validate_call
-    async def list_checks_checks_get(
+    async def list_checks_monitoring_checks_get(
         self,
         _request_timeout: Union[
             None,
@@ -80,7 +80,7 @@ class MonitorChecksApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._list_checks_checks_get_serialize(
+        _param = self._list_checks_monitoring_checks_get_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -102,7 +102,7 @@ class MonitorChecksApi:
 
 
     @validate_call
-    async def list_checks_checks_get_with_http_info(
+    async def list_checks_monitoring_checks_get_with_http_info(
         self,
         _request_timeout: Union[
             None,
@@ -143,7 +143,7 @@ class MonitorChecksApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._list_checks_checks_get_serialize(
+        _param = self._list_checks_monitoring_checks_get_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -165,7 +165,7 @@ class MonitorChecksApi:
 
 
     @validate_call
-    async def list_checks_checks_get_without_preload_content(
+    async def list_checks_monitoring_checks_get_without_preload_content(
         self,
         _request_timeout: Union[
             None,
@@ -206,7 +206,7 @@ class MonitorChecksApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._list_checks_checks_get_serialize(
+        _param = self._list_checks_monitoring_checks_get_serialize(
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -223,7 +223,7 @@ class MonitorChecksApi:
         return response_data.response
 
 
-    def _list_checks_checks_get_serialize(
+    def _list_checks_monitoring_checks_get_serialize(
         self,
         _request_auth,
         _content_type,
@@ -265,7 +265,7 @@ class MonitorChecksApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/checks',
+            resource_path='/monitoring/checks',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

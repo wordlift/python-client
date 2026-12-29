@@ -4,11 +4,11 @@ All URIs are relative to *https://api.wordlift.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**list_checks_checks_get**](MonitorChecksApi.md#list_checks_checks_get) | **GET** /checks | List Checks
+[**list_checks_monitoring_checks_get**](MonitorChecksApi.md#list_checks_monitoring_checks_get) | **GET** /monitoring/checks | List Checks
 
 
-# **list_checks_checks_get**
-> List[MonitorCheckItem] list_checks_checks_get()
+# **list_checks_monitoring_checks_get**
+> List[MonitorCheckItem] list_checks_monitoring_checks_get()
 
 List Checks
 
@@ -48,11 +48,11 @@ async with wordlift_client.ApiClient(configuration) as api_client:
 
     try:
         # List Checks
-        api_response = await api_instance.list_checks_checks_get()
-        print("The response of MonitorChecksApi->list_checks_checks_get:\n")
+        api_response = await api_instance.list_checks_monitoring_checks_get()
+        print("The response of MonitorChecksApi->list_checks_monitoring_checks_get:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling MonitorChecksApi->list_checks_checks_get: %s\n" % e)
+        print("Exception when calling MonitorChecksApi->list_checks_monitoring_checks_get: %s\n" % e)
 ```
 
 
